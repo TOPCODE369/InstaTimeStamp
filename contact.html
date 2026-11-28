@@ -1,29 +1,211 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="https://instatimestamp.com/contact.html">
-<title>Contact — InstaTimestamp</title>
-<meta name="description" content="Contact InstaTimestamp about support, corrections, feedback and privacy requests.">
-<style>  :root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#fff;color:#161827;font:15px/1.85 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{border-bottom:1px solid #e6e8ed;padding:16px 24px}header a{font-weight:800;text-decoration:none;color:#4f46e5}main{max-width:790px;margin:50px auto 70px;padding:0 24px}h1{font-size:clamp(28px,5vw,40px);line-height:1.2;margin:0 0 12px}h2{margin:35px 0 12px;font-size:21px}p,li{color:#424b5f}a{color:#4f46e5}nav.site-links{display:flex;gap:16px;flex-wrap:wrap}footer{border-top:1px solid #e5e7eb;padding:26px 24px;background:#fafbfc}footer .inner{max-width:790px;margin:auto}small{color:#687187}.note{background:#eef2ff;border-left:3px solid #4f46e5;padding:16px 20px;border-radius:4px}</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://instatimestamp.com/contact.html">
+  <title>Contact InstaTimestamp — Questions, Feedback and Support</title>
+  <meta name="description" content="Contact InstaTimestamp about tool questions, bug reports, corrections, suggestions, or privacy requests.">
+  <meta name="author" content="InstaTimestamp">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact InstaTimestamp">
+  <meta property="og:description" content="Send a question, report a tool issue, or suggest an improvement to InstaTimestamp.">
+  <meta property="og:url" content="https://instatimestamp.com/contact.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"ContactPage",
+    "name":"Contact InstaTimestamp",
+    "url":"https://instatimestamp.com/contact.html",
+    "mainEntity":{
+      "@type":"Organization",
+      "name":"InstaTimestamp",
+      "url":"https://instatimestamp.com/",
+      "email":"clevermediateam@gmail.com"
+    }
+  }
+  </script>
+  <style>
+    :root{color-scheme:light;--bg:#fff;--surface:#f8f9fc;--surface-2:#f1f3f9;--text:#171827;--muted:#5c6376;--subtle:#747b8d;--border:#e5e7ef;--accent:#5146e5;--accent-dark:#4036c8;--accent-soft:#efefff;--shadow:0 18px 55px rgba(32,35,75,.08)}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:15px/1.75 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:var(--accent);text-underline-offset:3px}
+    .site-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+    .nav-wrap{max-width:1120px;margin:auto;padding:0 24px;min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:800;letter-spacing:-.035em;font-size:17px;white-space:nowrap}
+    .brand-mark{width:32px;height:32px;border-radius:9px;background:var(--accent);display:grid;place-items:center;color:white;font-size:13px;letter-spacing:-.04em}
+    .nav-links{display:flex;align-items:center;gap:25px;flex-wrap:wrap}
+    .nav-links a{font-size:13px;font-weight:600;color:var(--muted);text-decoration:none}
+    .nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--accent)}
+    .nav-links .nav-contact{background:var(--text);color:white;padding:8px 14px;border-radius:8px}
+    .nav-links .nav-contact:hover{background:var(--accent);color:white}
+    .wrap{width:min(1060px,calc(100% - 48px));margin:0 auto}
+    .intro{padding:58px 0 32px;text-align:center;max-width:760px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:17px}
+    .eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+    h1{font-size:clamp(35px,5vw,52px);line-height:1.1;letter-spacing:-.05em;margin:0 0 15px}
+    .intro p{font-size:16px;color:var(--muted);margin:0}
+    .contact-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,.75fr);gap:22px;align-items:start;padding:10px 0 66px}
+    .form-card,.side-card{border:1px solid var(--border);border-radius:18px;background:#fff;box-shadow:var(--shadow)}
+    .form-card{padding:30px}
+    .side-card{padding:25px;background:var(--surface)}
+    h2{font-size:21px;letter-spacing:-.03em;line-height:1.3;margin:0 0 8px}
+    .card-intro{font-size:13px;color:var(--muted);margin:0 0 24px}
+    .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .field{margin-bottom:17px}
+    label{display:block;font-size:12px;font-weight:700;color:var(--text);margin-bottom:7px}
+    input,select,textarea{width:100%;border:1px solid #dfe2ec;border-radius:9px;background:#fff;color:var(--text);font:14px Inter,system-ui,sans-serif;padding:12px 13px;outline:none;transition:border-color .15s,box-shadow .15s}
+    input,select{min-height:46px}
+    textarea{min-height:155px;resize:vertical;line-height:1.6}
+    input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+    input::placeholder,textarea::placeholder{color:#a0a5b3}
+    .consent{display:flex;align-items:flex-start;gap:10px;margin:4px 0 18px;color:var(--muted);font-size:12px;line-height:1.55}
+    .consent input{width:16px;min-height:16px;height:16px;flex:0 0 16px;margin:2px 0 0;accent-color:var(--accent)}
+    .consent label{font-size:12px;font-weight:400;color:var(--muted);margin:0}
+    .submit-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:9px;background:var(--accent);color:white;padding:13px 20px;font:700 13px Inter,system-ui,sans-serif;cursor:pointer;transition:background .15s,transform .15s}
+    .submit-btn:hover{background:var(--accent-dark);transform:translateY(-1px)}
+    .form-note{font-size:11px;line-height:1.6;color:var(--subtle);margin:14px 0 0}
+    .form-status{min-height:20px;margin:12px 0 0;font-size:12px;color:var(--accent)}
+    .side-card+.side-card{margin-top:16px}
+    .email-panel{padding:15px;background:#fff;border:1px solid var(--border);border-radius:12px;margin:17px 0}
+    .email-label{font-size:10px;color:var(--subtle);font-weight:800;text-transform:uppercase;letter-spacing:.09em;margin-bottom:4px}
+    .email-link{font-size:12px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;text-decoration:none}
+    .side-card p,.side-card li{font-size:13px;color:var(--muted)}
+    .side-card p{margin:10px 0 0}
+    .side-card ul{padding-left:18px;margin:12px 0 0}
+    .side-card li+li{margin-top:7px}
+    .side-card h3{font-size:15px;margin:0}
+    .privacy-link{font-size:13px;font-weight:700;text-decoration:none}
+    .footer{background:#10111b;color:#fff;padding:32px 24px}
+    .footer-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .footer-brand{font-weight:800;letter-spacing:-.03em}
+    .footer-links{display:flex;gap:20px;flex-wrap:wrap}
+    .footer-links a{color:#c3c5d1;font-size:12px;text-decoration:none}
+    .footer-links a:hover{color:#fff}
+    .footer-copy{width:100%;color:#888b9c;font-size:11px;padding-top:13px;border-top:1px solid rgba(255,255,255,.12)}
+    @media(max-width:760px){.contact-layout{grid-template-columns:1fr}.intro{padding-top:42px}}
+    @media(max-width:600px){.nav-wrap{align-items:flex-start;flex-direction:column;padding-top:13px;padding-bottom:13px;gap:10px}.nav-links{gap:13px}.nav-links a{font-size:12px}.wrap{width:min(100% - 32px,1060px)}.intro{padding:36px 0 25px}.form-card{padding:21px}.field-grid{grid-template-columns:1fr;gap:0}.contact-layout{padding-bottom:42px}.footer-inner{align-items:flex-start;flex-direction:column}.footer-links{gap:14px}}
+  </style>
 </head>
 <body>
-<header><a href="/">IT &nbsp; InstaTimestamp</a></header>
-<main>
-<h1>Contact InstaTimestamp</h1>
-<p>Have a question about one of our tools, spotted an incorrect statement, or need help with a privacy request? You can contact the website's operator by email.</p>
-<h2>Email</h2>
-<p><a href="mailto:clevermediateam@gmail.com">clevermediateam@gmail.com</a></p>
-<p>For general questions, bug reports, corrections and privacy inquiries, send a message using the email address above.</p>
-<h2>How to get helpful support</h2>
-<p>For a broken page or tool, mention the page address, the device and browser you used, and what happened. For timestamp issues, you can describe the problem without sending private account credentials. Never send us your Instagram password, security codes, or payment details.</p>
-<h2>Privacy requests</h2>
-<p>Use the same address for questions about information you have provided directly to us. Please read our <a href="/privacy.html">Privacy Policy</a> for how local browser processing differs from technical data processed by our website services.</p>
-<p>InstaTimestamp is independent and not affiliated with Instagram or Meta. For issues with your Instagram account or login, contact Instagram through its official help resources instead.</p>
-</main>
-<footer><div class="inner"><nav class="site-links" aria-label="Site information"><a href="/">Home</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></nav><p><small>Independent Instagram utility website. Not affiliated with Instagram or Meta.</small></p></div></footer>
-<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"314567a59db8422e8a6dcffc4d509dec"}'></script><!-- End Cloudflare Web Analytics -->
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/" aria-label="InstaTimestamp home"><span class="brand-mark">IT</span>InstaTimestamp</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/">Home</a><a href="/#tools">Tools</a><a href="/blog.html">Blog</a><a href="/about.html">About</a><a class="nav-contact" href="/contact.html" aria-current="page">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <div class="eyebrow">Get in touch</div>
+      <h1>Contact Us</h1>
+      <p>Have a question, suggestion, or problem with one of the tools? Send us a message. Reports about broken features, confusing results, and errors on our guides are especially helpful.</p>
+    </section>
+
+    <section class="contact-layout" aria-label="Contact options">
+      <div class="form-card">
+        <h2>Send a message or bug report</h2>
+        <p class="card-intro">Fill in the details below. When you select “Prepare email,” your default email app will open with your message ready to review and send.</p>
+        <form id="contactForm">
+          <div class="field-grid">
+            <div class="field">
+              <label for="contactEmail">Your contact email <span aria-hidden="true">*</span></label>
+              <input id="contactEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            </div>
+            <div class="field">
+              <label for="contactName">Your name</label>
+              <input id="contactName" name="name" type="text" autocomplete="name" placeholder="Your name (optional)">
+            </div>
+          </div>
+          <div class="field">
+            <label for="contactSubject">What is your message about?</label>
+            <select id="contactSubject" name="subject">
+              <option value="Question">General question</option>
+              <option value="Bug report">Report a tool problem</option>
+              <option value="Correction">Suggest a correction</option>
+              <option value="Suggestion">Suggest an improvement</option>
+              <option value="Privacy request">Privacy question or request</option>
+              <option value="Other">Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="contactMessage">Message or bug report <span aria-hidden="true">*</span></label>
+            <textarea id="contactMessage" name="message" maxlength="5000" placeholder="Tell us what happened. If you are reporting a tool issue, include the page and the steps you took." required></textarea>
+          </div>
+          <div class="consent">
+            <input id="privacyConsent" name="privacyConsent" type="checkbox" required>
+            <label for="privacyConsent">I understand that this form opens my email app, and that information I choose to send will be handled as described in the <a href="/privacy.html">Privacy Policy</a>.</label>
+          </div>
+          <button class="submit-btn" type="submit">Prepare email <span aria-hidden="true">→</span></button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          <p class="form-note">This is an email-app form, not an on-site message upload. InstaTimestamp does not receive anything until you review the prepared email and press Send in your email app. If it does not open, use the email address shown alongside this form.</p>
+          <noscript><p class="form-note">JavaScript is required to prepare the message from this form. You can email us directly at <a href="mailto:clevermediateam@gmail.com">clevermediateam@gmail.com</a>.</p></noscript>
+        </form>
+      </div>
+
+      <aside>
+        <section class="side-card">
+          <h2>Contact by email</h2>
+          <p>You can also write to us directly. We use this inbox for website questions, support messages, corrections, and privacy requests.</p>
+          <div class="email-panel">
+            <div class="email-label">Email address</div>
+            <a class="email-link" href="mailto:clevermediateam@gmail.com">clevermediateam@gmail.com</a>
+          </div>
+          <p>When reporting a problem, include the page address, your device and browser, and the steps that led to the issue. Please do not send passwords, login codes, or private account information.</p>
+        </section>
+        <section class="side-card">
+          <h3>Before you send</h3>
+          <ul>
+            <li>For a timestamp question, include the public post or Reel URL if it is safe to share.</li>
+            <li>For an image-resizer issue, tell us the file type and the option you selected. You do not need to attach a personal photo.</li>
+            <li>For an Instagram login or account problem, contact Instagram directly; InstaTimestamp cannot access or change Instagram accounts.</li>
+          </ul>
+        </section>
+        <section class="side-card">
+          <h3>Privacy questions</h3>
+          <p>Read how tool inputs, messages, hosting, analytics, and advertising services are handled.</p>
+          <p><a class="privacy-link" href="/privacy.html">Read the Privacy Policy →</a></p>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">InstaTimestamp</div>
+      <nav class="footer-links" aria-label="Footer navigation"><a href="/">Home</a><a href="/blog.html">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></nav>
+      <div class="footer-copy">© 2026 InstaTimestamp. Independent project; not affiliated with Instagram or Meta.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById('contactForm');
+      const status = document.getElementById('formStatus');
+      if (!form) return;
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        const email = document.getElementById('contactEmail').value.trim();
+        const name = document.getElementById('contactName').value.trim() || 'Not provided';
+        const subjectType = document.getElementById('contactSubject').value;
+        const message = document.getElementById('contactMessage').value.trim();
+        const subject = '[InstaTimestamp] ' + subjectType;
+        const body = 'Name: ' + name + '\nReply-to: ' + email + '\n\nMessage:\n' + message;
+        const mailto = 'mailto:clevermediateam@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        status.textContent = 'Opening your email app. Please review the message and press Send there.';
+        window.location.href = mailto;
+      });
+    }());
+  </script>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"314567a59db8422e8a6dcffc4d509dec"}'></script>
+  <!-- End Cloudflare Web Analytics -->
 </body>
 </html>
