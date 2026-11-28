@@ -1,29 +1,205 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="https://instatimestamp.com/about.html">
-<title>About — InstaTimestamp</title>
-<meta name="description" content="Learn who operates InstaTimestamp, how our tools work, and their limitations.">
-<style>  :root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#fff;color:#161827;font:15px/1.85 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{border-bottom:1px solid #e6e8ed;padding:16px 24px}header a{font-weight:800;text-decoration:none;color:#4f46e5}main{max-width:790px;margin:50px auto 70px;padding:0 24px}h1{font-size:clamp(28px,5vw,40px);line-height:1.2;margin:0 0 12px}h2{margin:35px 0 12px;font-size:21px}p,li{color:#424b5f}a{color:#4f46e5}nav.site-links{display:flex;gap:16px;flex-wrap:wrap}footer{border-top:1px solid #e5e7eb;padding:26px 24px;background:#fafbfc}footer .inner{max-width:790px;margin:auto}small{color:#687187}.note{background:#eef2ff;border-left:3px solid #4f46e5;padding:16px 20px;border-radius:4px}</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://instatimestamp.com/about.html">
+  <title>About InstaTimestamp — Our Purpose, Tools and Approach</title>
+  <meta name="description" content="Learn why InstaTimestamp exists, how its Instagram timestamp and image tools work, and the principles behind the project.">
+  <meta name="author" content="InstaTimestamp">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="About InstaTimestamp">
+  <meta property="og:description" content="The purpose, tools and practical approach behind InstaTimestamp.">
+  <meta property="og:url" content="https://instatimestamp.com/about.html">
+  <meta property="og:image" content="https://instatimestamp.com/assets/instatimestamp-about-illustration.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"AboutPage",
+    "name":"About InstaTimestamp",
+    "url":"https://instatimestamp.com/about.html",
+    "description":"The purpose, tools and practical approach behind InstaTimestamp.",
+    "mainEntity":{
+      "@type":"Organization",
+      "name":"InstaTimestamp",
+      "url":"https://instatimestamp.com/",
+      "email":"clevermediateam@gmail.com"
+    }
+  }
+  </script>
+  <style>
+    :root{color-scheme:light;--bg:#fff;--surface:#f8f9fc;--surface-2:#f1f3f9;--text:#171827;--muted:#5c6376;--subtle:#747b8d;--border:#e5e7ef;--accent:#5146e5;--accent-dark:#4036c8;--accent-soft:#efefff;--shadow:0 18px 55px rgba(32,35,75,.09)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font:15px/1.75 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:var(--accent);text-underline-offset:3px}
+    .site-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+    .nav-wrap{max-width:1120px;margin:auto;padding:0 24px;min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:800;letter-spacing:-.035em;font-size:17px;white-space:nowrap}
+    .brand-mark{width:32px;height:32px;border-radius:9px;background:var(--accent);display:grid;place-items:center;color:white;font-size:13px;letter-spacing:-.04em}
+    .nav-links{display:flex;align-items:center;gap:25px;flex-wrap:wrap}
+    .nav-links a{font-size:13px;font-weight:600;color:var(--muted);text-decoration:none}
+    .nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--accent)}
+    .nav-links .nav-contact{background:var(--text);color:white;padding:8px 14px;border-radius:8px}
+    .nav-links .nav-contact:hover{background:var(--accent);color:white}
+    .wrap{width:min(1100px,calc(100% - 48px));margin:0 auto}
+    .hero{padding:64px 0 54px;display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+    .eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+    h1{font-size:clamp(36px,5vw,58px);line-height:1.08;letter-spacing:-.055em;margin:0 0 19px;max-width:660px}
+    .hero-copy{font-size:17px;line-height:1.8;color:var(--muted);max-width:570px;margin:0}
+    .hero-art{margin:0;border:1px solid var(--border);border-radius:22px;overflow:hidden;background:#f5f2ff;box-shadow:var(--shadow)}
+    .hero-art img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+    .art-caption{padding:10px 16px;background:#fff;color:var(--subtle);font-size:11px}
+    .content-section{padding:44px 0;border-top:1px solid var(--border)}
+    .section-kicker{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px}
+    h2{font-size:clamp(25px,3vw,34px);line-height:1.2;letter-spacing:-.04em;margin:0 0 15px}
+    h3{font-size:17px;line-height:1.35;letter-spacing:-.02em;margin:0 0 8px}
+    .lead{font-size:16px;color:var(--muted);max-width:850px;margin:0}
+    .mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
+    .mission-card{padding:25px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+    .mission-card p{margin:0;color:var(--muted)}
+    .story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+    .story-card{padding:23px;border:1px solid var(--border);border-radius:15px;background:#fff}
+    .story-icon{width:42px;height:42px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:20px;margin-bottom:15px}
+    .story-card p{margin:0;color:var(--muted);font-size:14px}
+    .tools-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:26px}
+    .tool-card{display:flex;gap:15px;padding:21px;border:1px solid var(--border);border-radius:15px;background:#fff}
+    .tool-symbol{flex:0 0 42px;height:42px;display:grid;place-items:center;border-radius:12px;background:var(--accent-soft);font-size:20px}
+    .tool-card p{margin:0;color:var(--muted);font-size:14px}
+    .tool-card a{font-weight:700;text-decoration:none}
+    .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:25px}
+    .principle{padding:21px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0}
+    .principle p{margin:0;color:var(--muted);font-size:14px}
+    .note{margin-top:22px;padding:17px 20px;background:#f5f5ff;border:1px solid #e5e4ff;border-radius:12px;color:#45465f;font-size:13px}
+    .closing{margin:42px 0 64px;padding:30px;border-radius:18px;background:#171827;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .closing h2{font-size:24px;margin-bottom:6px}
+    .closing p{color:#c6c8d4;margin:0;font-size:14px}
+    .closing a{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:11px 17px;background:#fff;color:#24243b;border-radius:9px;text-decoration:none;font-weight:800;font-size:13px}
+    .footer{background:#10111b;color:#fff;padding:32px 24px}
+    .footer-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .footer-brand{font-weight:800;letter-spacing:-.03em}
+    .footer-links{display:flex;gap:20px;flex-wrap:wrap}
+    .footer-links a{color:#c3c5d1;font-size:12px;text-decoration:none}
+    .footer-links a:hover{color:#fff}
+    .footer-copy{width:100%;color:#888b9c;font-size:11px;padding-top:13px;border-top:1px solid rgba(255,255,255,.12)}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;gap:28px;padding-top:45px}.hero-art{max-width:650px}.story-grid,.principles{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){.nav-wrap{align-items:flex-start;flex-direction:column;padding-top:13px;padding-bottom:13px;gap:10px}.nav-links{gap:13px}.nav-links a{font-size:12px}.wrap{width:min(100% - 32px,1100px)}.hero{padding:38px 0 35px}.mission-grid,.story-grid,.tools-grid,.principles{grid-template-columns:1fr}.content-section{padding:34px 0}.closing{align-items:flex-start;flex-direction:column;margin:32px 0 44px}.closing a{width:100%}.footer-inner{align-items:flex-start;flex-direction:column}.footer-links{gap:14px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
 </head>
 <body>
-<header><a href="/">IT &nbsp; InstaTimestamp</a></header>
-<main>
-<h1>About InstaTimestamp</h1>
-<p>InstaTimestamp is an independent website offering practical Instagram utilities. Our goal is to make simple tasks—such as checking the time encoded in a post link or preparing an image for a Story—easier to complete without installing an app.</p>
-<h2>What we offer</h2>
-<p>Our <a href="/">post timestamp checker</a> converts the shortcode from a post or Reel URL into a timestamp in your browser. Our <a href="/instagram-resizer.html">image resizer</a> prepares photos for common Instagram formats without uploading the image to our application server. The <a href="/instagram-competitor-posting-time.html">competitor posting-time analyzer</a> organizes up to 10 post or Reel links supplied by you into a sample-based timeline. We also publish a <a href="/best-time-to-post-on-instagram.html">posting-time guide</a> with links to its research sources.</p>
-<h2>What our tools cannot do</h2>
-<p>Our timestamp tools do not retrieve an account's full Instagram history, reveal private photos, or verify engagement. A timestamp decoded from a media ID is a useful indicator, not an independent audit of the content's publication history.</p>
-<h2>Who runs the site?</h2>
-<p>InstaTimestamp is maintained as an independent website project. We do not claim to represent Instagram or Meta. For questions about our work or to suggest a correction, please use the Contact page.</p>
-<h2>Corrections and feedback</h2>
-<p>We want the information on our pages to be accurate and useful. If you find a broken tool, incorrect explanation or outdated recommendation, you can reach us through the <a href="/contact.html">Contact page</a>. Our <a href="/privacy.html">Privacy Policy</a> explains how data is handled by different features.</p>
-</main>
-<footer><div class="inner"><nav class="site-links" aria-label="Site information"><a href="/">Home</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></nav><p><small>Independent Instagram utility website. Not affiliated with Instagram or Meta.</small></p></div></footer>
-<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"314567a59db8422e8a6dcffc4d509dec"}'></script><!-- End Cloudflare Web Analytics -->
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/" aria-label="InstaTimestamp home"><span class="brand-mark">IT</span>InstaTimestamp</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/">Home</a><a href="/#tools">Tools</a><a href="/blog.html">Blog</a><a href="/about.html" aria-current="page">About</a><a class="nav-contact" href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div>
+        <div class="eyebrow">About the project</div>
+        <h1>Making Instagram timestamps and image preparation easier to understand.</h1>
+        <p class="hero-copy">InstaTimestamp brings together practical browser tools and straightforward guides for people who want to understand when a supplied Instagram post was published, review posting-time examples, or prepare an image for common Instagram formats.</p>
+      </div>
+      <figure class="hero-art">
+        <img src="assets/instatimestamp-about-illustration.webp" width="1536" height="1024" alt="Illustration of a phone post, timestamp calendar and clock, and an image crop editor">
+        <figcaption class="art-caption">A project illustration representing the timestamp and image tools available on InstaTimestamp.</figcaption>
+      </figure>
+    </section>
+
+    <section class="content-section">
+      <div class="wrap">
+        <p class="section-kicker">Origins and vision</p>
+        <h2>Built around small, practical problems</h2>
+        <p class="lead">A social post can show a relative date such as “3 days ago,” while the exact time may not be obvious in the app. A post link can contain a media identifier that encodes a timestamp, but that value is not easy to read by looking at the link. Image dimensions create a different everyday challenge: the wrong crop can cut off a subject or leave unwanted space.</p>
+        <div class="mission-grid">
+          <article class="mission-card">
+            <h3>Why the project exists</h3>
+            <p>InstaTimestamp was put together to make these tasks less confusing. Instead of requiring visitors to work through the underlying format or resize images by trial and error, the site provides focused tools and explanations in one place.</p>
+          </article>
+          <article class="mission-card">
+            <h3>Our mission</h3>
+            <p>Our aim is to make everyday Instagram-related tasks clearer: explain what information a tool uses, show the result in a useful format, and be honest about what the result does not prove or guarantee.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="wrap">
+        <p class="section-kicker">Inspiration from everyday use</p>
+        <h2>What visitors use the tools for</h2>
+        <p class="lead">Different visitors arrive with different questions. These examples describe practical uses for the tools; they are not claims that InstaTimestamp can access private accounts or retrieve information that a visitor has not supplied.</p>
+        <div class="story-grid">
+          <article class="story-card"><div class="story-icon" aria-hidden="true">◷</div><h3>Understand a post's time</h3><p>A visitor has a public post or Reel link and wants to convert its encoded timestamp into a readable date and time, including the local-time conversion.</p></article>
+          <article class="story-card"><div class="story-icon" aria-hidden="true">▤</div><h3>Review a set of post links</h3><p>A creator or researcher has collected several public post links and wants to organize their timestamps into a simple posting-time sample.</p></article>
+          <article class="story-card"><div class="story-icon" aria-hidden="true">▧</div><h3>Prepare an image</h3><p>A person wants to fit a photo to a Story, Reel cover, or feed format while choosing whether to crop, fit, or use a blurred background.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="wrap">
+        <p class="section-kicker">What you can do here</p>
+        <h2>A focused set of tools and guides</h2>
+        <div class="tools-grid">
+          <article class="tool-card"><div class="tool-symbol" aria-hidden="true">◷</div><div><h3><a href="/">Post Timestamp Checker</a></h3><p>Paste a public Instagram post or Reel URL to decode the timestamp represented by its media identifier. The calculation runs in your browser.</p></div></article>
+          <article class="tool-card"><div class="tool-symbol" aria-hidden="true">↗</div><div><h3><a href="/instagram-last-post-checker.html">Last Post Checker</a></h3><p>Use a post or Reel link you already have to read its timestamp. The tool does not search a username or independently discover an account's newest post.</p></div></article>
+          <article class="tool-card"><div class="tool-symbol" aria-hidden="true">▥</div><div><h3><a href="/instagram-competitor-posting-time.html">Posting-Time Analyzer</a></h3><p>Enter a sample of post or Reel links and review their timestamps in a timeline. The sample reflects only the links you provide, not a complete account history.</p></div></article>
+          <article class="tool-card"><div class="tool-symbol" aria-hidden="true">▧</div><div><h3><a href="/instagram-resizer.html">Instagram Image Resizer</a></h3><p>Prepare images for common Instagram formats with crop, fit, and blur-fill options. Selected images are processed locally in your browser.</p></div></article>
+          <article class="tool-card"><div class="tool-symbol" aria-hidden="true">✎</div><div><h3><a href="/blog.html">Guides and explainers</a></h3><p>Read practical explanations about timestamps, time zones, image sizing, and interpreting the output of the site's tools.</p></div></article>
+          <article class="tool-card"><div class="tool-symbol" aria-hidden="true">◫</div><div><h3><a href="/best-time-to-post-on-instagram.html">Posting-time guide</a></h3><p>Explore general posting-time guidance and the sources behind the recommendations. Published benchmarks are starting points, not guarantees.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="wrap">
+        <p class="section-kicker">Technology and ease of use</p>
+        <h2>Simple tools, with clear boundaries</h2>
+        <p class="lead">The timestamp checker decodes the supplied link in the browser. The image resizer processes the selected image on the visitor's device. The posting-time analyzer calculates results from the links a visitor enters. The tools are designed to work without asking visitors for their Instagram password.</p>
+        <div class="principles">
+          <article class="principle"><h3>Explain the input</h3><p>Each tool should make clear what a visitor needs to provide, such as a public post URL or an image file.</p></article>
+          <article class="principle"><h3>Explain the result</h3><p>A decoded timestamp or a small posting-time sample is useful information, but it is not independent proof of publication history or future engagement.</p></article>
+          <article class="principle"><h3>Keep privacy visible</h3><p>Tool processing and website infrastructure are different. Hosting, analytics, and advertising providers may process technical visit data as described in the Privacy Policy.</p></article>
+        </div>
+        <div class="note"><strong>Important limitations:</strong> InstaTimestamp cannot access private accounts, verify who owns an account, or retrieve a complete posting history from a username. A timestamp decoded from a media identifier is an indicator derived from that identifier; it is not legal proof of when content became publicly available. Resizing can change an image's dimensions and layout, but cannot restore detail missing from the original file.</div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="wrap">
+        <p class="section-kicker">Safety and privacy</p>
+        <h2>What to know before using the tools</h2>
+        <p class="lead">You do not need to share your Instagram password with InstaTimestamp. The timestamp checker and image resizer perform their core processing in your browser. Website hosting, analytics, fonts, and advertising services may still process technical information about a visit. For the details—including the providers used and the information they may handle—read the <a href="/privacy.html">Privacy Policy</a>.</p>
+        <p class="lead" style="margin-top:14px">InstaTimestamp is an independent project and is not affiliated with, endorsed by, or operated by Instagram or Meta. Instagram is a trademark of its respective owner.</p>
+      </div>
+    </section>
+
+    <section class="wrap closing">
+      <div><h2>Have a question or a suggestion?</h2><p>Tell us about a tool issue, unclear explanation, or idea for making the site more useful.</p></div>
+      <a href="/contact.html">Contact InstaTimestamp</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">InstaTimestamp</div>
+      <nav class="footer-links" aria-label="Footer navigation"><a href="/">Home</a><a href="/blog.html">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></nav>
+      <div class="footer-copy">© 2026 InstaTimestamp. Independent project; not affiliated with Instagram or Meta.</div>
+    </div>
+  </footer>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"314567a59db8422e8a6dcffc4d509dec"}'></script>
+  <!-- End Cloudflare Web Analytics -->
 </body>
 </html>
