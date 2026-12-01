@@ -357,6 +357,28 @@ a { color: inherit; text-decoration: none; }
 .comparison-promo-btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;background:var(--text);color:var(--bg);padding:11px 16px;border-radius:9px;font-size:13px;font-weight:800}
 @media(max-width:700px){.comparison-promo-inner{align-items:flex-start;flex-direction:column}}
 
+
+/* ===== Recommended guides carousel ===== */
+.gc-section { padding: 80px 0; overflow: hidden; }
+.gc-head { max-width: 1040px; margin: 0 auto; padding: 0 24px; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.gc-controls { display: flex; align-items: center; gap: 10px; }
+.gc-more { font-size: 14px; font-weight: 600; color: var(--accent-text); text-decoration: none; margin-right: 8px; }
+.gc-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.gc-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); font-size: 18px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: border-color 0.15s, color 0.15s; }
+.gc-btn:hover { border-color: var(--accent); color: var(--accent-text); }
+.gc-viewport { margin-top: 36px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; -ms-overflow-style: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%); }
+.gc-viewport::-webkit-scrollbar { display: none; }
+.gc-track { display: flex; width: max-content; padding: 8px 24px 28px; }
+.gc-card { flex: 0 0 300px; width: 300px; margin-right: 20px; display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; text-decoration: none; color: var(--text); box-shadow: var(--shadow); transition: transform 0.2s, border-color 0.2s; }
+.gc-card:hover, .gc-card:focus-visible { transform: translateY(-4px); border-color: var(--accent); }
+.gc-cover { height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #fff; background: linear-gradient(135deg, var(--c1), var(--c2)); }
+.gc-cover-icon { font-size: 42px; line-height: 1; }
+.gc-cover-label { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; }
+.gc-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px; }
+.gc-title { font-size: 16px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; min-height: 4.05em; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.gc-meta { font-size: 12.5px; color: var(--text-3); }
+.gc-desc { font-size: 13.5px; color: var(--text-2); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 600px) { .gc-section { padding: 60px 0; } .gc-card { flex-basis: 260px; width: 260px; } }
 </style>
 
 <!-- Site and free timestamp tool structured data -->
@@ -621,6 +643,164 @@ a { color: inherit; text-decoration: none; }
     for dimensions, cropping tips and safe placement of text.
   </p>
 </section>
+
+<hr class="divider">
+
+<section class="gc-section" id="guides" aria-labelledby="guides-heading">
+  <div class="gc-head">
+    <div>
+      <div class="section-eyebrow">Guides</div>
+      <h2 class="section-title" id="guides-heading">Recommended guides.</h2>
+      <p class="section-sub">Practical explainers on Instagram post times, timezones and how to check them.</p>
+    </div>
+    <div class="gc-controls">
+      <a class="gc-more" href="/blog.html">More &gt;</a>
+      <button class="gc-btn" id="gcPrev" type="button" aria-label="Previous guides">&#8249;</button>
+      <button class="gc-btn" id="gcNext" type="button" aria-label="Next guides">&#8250;</button>
+    </div>
+  </div>
+  <div class="gc-viewport" id="gcViewport" tabindex="-1">
+    <div class="gc-track">
+      <a class="gc-card" href="/blog.html" style="--c1:#4f46e5;--c2:#8b5cf6">
+        <div class="gc-cover"><span class="gc-cover-icon" aria-hidden="true">🔎</span><span class="gc-cover-label">EXACT TIME</span></div>
+        <div class="gc-body">
+          <div class="gc-title">How to Find the Exact Time an Instagram Post Was Made</div>
+          <div class="gc-meta">Guide · 5 min read</div>
+          <div class="gc-desc">Three ways to find the full date and time of any post or Reel, and how the shortcode method works.</div>
+        </div>
+      </a>
+      <a class="gc-card" href="/convert-instagram-timestamp-to-local-time.html" style="--c1:#0ea5e9;--c2:#6366f1">
+        <div class="gc-cover"><span class="gc-cover-icon" aria-hidden="true">🌍</span><span class="gc-cover-label">TIMEZONES</span></div>
+        <div class="gc-body">
+          <div class="gc-title">How to Convert an Instagram Timestamp to Your Local Time</div>
+          <div class="gc-meta">Guide · 5 min read</div>
+          <div class="gc-desc">Turn a UTC result into IST, EST, PST or any local time, with a worked example.</div>
+        </div>
+      </a>
+      <a class="gc-card" href="/how-instagram-shortcodes-work.html" style="--c1:#ec4899;--c2:#8b5cf6">
+        <div class="gc-cover"><span class="gc-cover-icon" aria-hidden="true">🔢</span><span class="gc-cover-label">SHORTCODES</span></div>
+        <div class="gc-body">
+          <div class="gc-title">How Instagram Post Shortcodes Work</div>
+          <div class="gc-meta">Guide · 5 min read</div>
+          <div class="gc-desc">Decode a real shortcode step by step and see how the date hides inside the link.</div>
+        </div>
+      </a>
+      <a class="gc-card" href="/instagram-post-time-vs-photo-creation-time.html" style="--c1:#f59e0b;--c2:#ef4444">
+        <div class="gc-cover"><span class="gc-cover-icon" aria-hidden="true">🕰️</span><span class="gc-cover-label">POST TIME</span></div>
+        <div class="gc-body">
+          <div class="gc-title">Instagram Post Time vs. Photo Creation Time</div>
+          <div class="gc-meta">Guide · 6 min read</div>
+          <div class="gc-desc">Three different dates sit behind every post. Learn what each one can and cannot prove.</div>
+        </div>
+      </a>
+      <a class="gc-card" href="/check-when-a-competitor-posts-on-instagram.html" style="--c1:#10b981;--c2:#0ea5e9">
+        <div class="gc-cover"><span class="gc-cover-icon" aria-hidden="true">📊</span><span class="gc-cover-label">COMPETITORS</span></div>
+        <div class="gc-body">
+          <div class="gc-title">How to Check When a Competitor Publishes on Instagram</div>
+          <div class="gc-meta">Guide · 5 min read</div>
+          <div class="gc-desc">Collect public post links and find a competitor's favourite days and hours.</div>
+        </div>
+      </a>
+      <a class="gc-card" href="/find-original-date-of-old-instagram-post.html" style="--c1:#8b5cf6;--c2:#ec4899">
+        <div class="gc-cover"><span class="gc-cover-icon" aria-hidden="true">📜</span><span class="gc-cover-label">OLD POSTS</span></div>
+        <div class="gc-body">
+          <div class="gc-title">How to Find the Original Date of an Old Instagram Post</div>
+          <div class="gc-meta">Guide · 5 min read</div>
+          <div class="gc-desc">Find dates for old, deleted and reposted posts, and check the result makes sense.</div>
+        </div>
+      </a>
+      <a class="gc-card" href="/instagram-reels-vs-feed-post-timestamps.html" style="--c1:#ef4444;--c2:#f59e0b">
+        <div class="gc-cover"><span class="gc-cover-icon" aria-hidden="true">🎬</span><span class="gc-cover-label">REELS</span></div>
+        <div class="gc-body">
+          <div class="gc-title">Instagram Reels and Feed Post Timestamp Differences</div>
+          <div class="gc-meta">Guide · 5 min read</div>
+          <div class="gc-desc">What stays the same across photos, carousels and Reels, and where gaps can appear.</div>
+        </div>
+      </a>
+      <a class="gc-card" href="/keep-a-record-of-instagram-post-times.html" style="--c1:#4f46e5;--c2:#10b981">
+        <div class="gc-cover"><span class="gc-cover-icon" aria-hidden="true">🗂️</span><span class="gc-cover-label">RECORDS</span></div>
+        <div class="gc-body">
+          <div class="gc-title">How to Keep a Record of Instagram Post Publication Times</div>
+          <div class="gc-meta">Guide · 5 min read</div>
+          <div class="gc-desc">What to write down, a simple process and a free spreadsheet template.</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var vp = document.getElementById('gcViewport');
+  if (!vp) return;
+  var track = vp.querySelector('.gc-track');
+  var originals = Array.prototype.slice.call(track.children);
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var prev = document.getElementById('gcPrev'), next = document.getElementById('gcNext');
+  var period = 0, paused = false, visible = true, resumeTimer = null, pos = 0, last = 0;
+
+  function cardStep() { return originals[0].offsetWidth + 20; }
+  function pause() { paused = true; clearTimeout(resumeTimer); }
+  function resume(delay) {
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(function () { pos = vp.scrollLeft; paused = false; }, delay);
+  }
+  function nudge(dir) {
+    pause(); resume(3500);
+    vp.scrollBy({ left: dir * cardStep() * 2, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  prev.addEventListener('click', function () { nudge(-1); });
+  next.addEventListener('click', function () { nudge(1); });
+
+  if (reduce) return; // keep a plain, manually scrollable row
+
+  for (var i = 0; i < 3; i++) {
+    originals.forEach(function (card) {
+      var c = card.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      c.tabIndex = -1;
+      track.appendChild(c);
+    });
+  }
+  function measure() {
+    period = track.children[originals.length].offsetLeft - originals[0].offsetLeft;
+    if (!vp.scrollLeft) vp.scrollLeft = period;
+    pos = vp.scrollLeft;
+  }
+  measure();
+  window.addEventListener('resize', measure);
+
+  vp.addEventListener('scroll', function () {
+    if (!paused || !period) return;
+    if (vp.scrollLeft >= 2 * period) vp.scrollLeft -= period;
+    else if (vp.scrollLeft <= 0) vp.scrollLeft += period;
+  }, { passive: true });
+
+  vp.addEventListener('mouseenter', pause);
+  vp.addEventListener('mouseleave', function () { resume(300); });
+  vp.addEventListener('focusin', pause);
+  vp.addEventListener('focusout', function () { resume(600); });
+  vp.addEventListener('touchstart', pause, { passive: true });
+  vp.addEventListener('touchend', function () { resume(2500); }, { passive: true });
+  vp.addEventListener('touchcancel', function () { resume(2500); }, { passive: true });
+  vp.addEventListener('wheel', function () { pause(); resume(2000); }, { passive: true });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(vp);
+  }
+
+  function tick(ts) {
+    if (last && !paused && visible && period) {
+      var dt = Math.min(ts - last, 64);
+      pos += 0.035 * dt;               /* about 35 px per second */
+      if (pos >= 2 * period) pos -= period;
+      vp.scrollLeft = pos;
+    }
+    last = ts;
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
 
 <hr class="divider">
 
