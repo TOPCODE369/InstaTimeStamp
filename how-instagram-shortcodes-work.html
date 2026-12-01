@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5196914733161173" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Instagram Post Shortcodes Work — InstaTimestamp</title>
+  <meta name="description" content="Learn how an Instagram shortcode hides the post date. A step-by-step decode of a real example, with the base-64 alphabet, the 41-bit time and a Python check." />
+  <meta name="keywords" content="instagram shortcode, instagram post id, decode instagram shortcode, instagram media id timestamp, instagram link date" />
+  <meta name="author" content="InstaTimestamp" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="How Instagram Post Shortcodes Work" />
+  <meta property="og:description" content="Learn how an Instagram shortcode hides the post date. A step-by-step decode of a real example, with the base-64 alphabet, the 41-bit time and a Python check." />
+  <meta property="og:url" content="https://instatimestamp.com/how-instagram-shortcodes-work.html" />
+  <meta property="og:type" content="article" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-2: #f9fafb;
+  --border: #e5e7eb;
+  --text: #0f0f0f;
+  --text-2: #4b5563;
+  --text-3: #9ca3af;
+  --accent: #4f46e5;
+  --accent-light: #eef2ff;
+  --accent-text: #4f46e5;
+  --nav-bg: rgba(255,255,255,0.92);
+  --footer-bg: #0f0f0f;
+  --footer-text: #ffffff;
+  --footer-muted: #6b7280;
+  --footer-link: #9ca3af;
+}
+
+[data-theme="dark"] {
+  --bg: #0f0f0f;
+  --bg-2: #1a1a1a;
+  --border: #2a2a2a;
+  --text: #f5f5f5;
+  --text-2: #a0a0a0;
+  --text-3: #666666;
+  --accent: #6366f1;
+  --accent-light: rgba(99,102,241,0.12);
+  --accent-text: #818cf8;
+  --nav-bg: rgba(15,15,15,0.92);
+  --footer-bg: #0a0a0a;
+  --footer-text: #f5f5f5;
+  --footer-muted: #666666;
+  --footer-link: #666666;
+}
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg); color: var(--text);
+  font-size: 15px; line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--nav-bg); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px; height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 9px;
+  font-size: 16px; font-weight: 700; color: var(--text);
+  letter-spacing: -0.02em; text-decoration: none;
+}
+.nav-logo-icon {
+  width: 30px; height: 30px; background: var(--accent); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 14px; font-weight: 800;
+}
+.nav-links { display: flex; align-items: center; gap: 24px; }
+.nav-links a { font-size: 14px; color: var(--text-2); font-weight: 500; transition: color 0.15s; text-decoration: none; }
+.nav-links a:hover { color: var(--text); }
+.nav-cta { background: var(--text) !important; color: var(--bg) !important; padding: 7px 16px; border-radius: 6px; font-size: 13px !important; font-weight: 600 !important; }
+
+.article-wrap { max-width: 720px; margin: 0 auto; padding: 60px 24px 80px; }
+.article-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+.article-tag { background: var(--accent-light); color: var(--accent-text); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 4px; letter-spacing: 0.06em; text-transform: uppercase; }
+.article-date { font-size: 13px; color: var(--text-3); }
+.article-read { font-size: 13px; color: var(--text-3); }
+
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.15; color: var(--text); margin-bottom: 20px; }
+.article-intro { font-size: 17px; color: var(--text-2); line-height: 1.75; margin-bottom: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--border); }
+h2 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); margin: 40px 0 14px; }
+h3 { font-size: 1.05rem; font-weight: 600; color: var(--text); margin: 28px 0 10px; }
+p { color: var(--text-2); margin-bottom: 18px; line-height: 1.8; }
+ul, ol { color: var(--text-2); padding-left: 22px; margin-bottom: 18px; }
+ul li, ol li { margin-bottom: 8px; line-height: 1.7; }
+strong { color: var(--text); font-weight: 600; }
+
+.callout { background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 28px 0; }
+.callout p { color: var(--accent-text); margin: 0; font-size: 14px; }
+
+.step-block { background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin: 20px 0; }
+.step-block-num { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 6px; }
+.step-block h3 { margin: 0 0 8px; font-size: 15px; }
+.step-block p { margin: 0; font-size: 13px; }
+
+.cta-box { background: var(--accent); border-radius: 16px; padding: 32px; text-align: center; margin: 48px 0; }
+.cta-box h3 { color: white; font-size: 1.2rem; margin-bottom: 8px; }
+.cta-box p { color: rgba(255,255,255,0.8); margin-bottom: 20px; font-size: 14px; }
+.cta-btn { display: inline-block; background: white; color: var(--accent); font-size: 14px; font-weight: 700; padding: 12px 28px; border-radius: 8px; text-decoration: none; transition: opacity 0.15s; }
+.cta-btn:hover { opacity: 0.9; }
+
+hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+.author-box { display: flex; align-items: center; gap: 16px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-top: 48px; }
+.author-avatar { width: 48px; height: 48px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; font-weight: 800; flex-shrink: 0; }
+.author-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+.author-bio { font-size: 13px; color: var(--text-3); }
+
+/* RELATED ARTICLES */
+.related { margin-top: 48px; }
+.related-title { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); margin-bottom: 16px; }
+.related-card {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 18px;
+  background: var(--bg-2); border: 1px solid var(--border);
+  border-radius: 10px; text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  color: var(--text);
+}
+.related-card:hover { border-color: var(--accent); box-shadow: 0 2px 12px var(--accent-light); }
+.related-card-icon { font-size: 20px; flex-shrink: 0; }
+.related-card-text { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.related-card-meta { font-size: 12px; color: var(--text-3); }
+.related-card-arrow { margin-left: auto; color: var(--text-3); font-size: 16px; flex-shrink: 0; }
+
+.theme-float { position: fixed; bottom: 28px; right: 28px; z-index: 999; width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid var(--border); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 4px 20px rgba(0,0,0,0.18); transition: transform 0.2s, box-shadow 0.2s; background: var(--bg); }
+.theme-float:hover { transform: scale(1.12) rotate(-10deg); box-shadow: 0 8px 28px rgba(0,0,0,0.22); }
+
+.footer { background: var(--footer-bg); color: var(--footer-text); padding: 40px 24px; }
+.footer-inner { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-logo { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
+.footer-logo em { color: #818cf8; font-style: normal; }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { font-size: 13px; color: var(--footer-link); transition: color 0.15s; text-decoration: none; }
+.footer-links a:hover { color: var(--footer-text); }
+.footer-copy { font-size: 12px; color: var(--footer-muted); width: 100%; margin-top: 8px; }
+
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+}
+</style>
+<style>
+.article-wrap table{width:100%;border-collapse:collapse;margin:24px 0;font-size:14px}
+.article-wrap th,.article-wrap td{border:1px solid var(--border);padding:10px 12px;text-align:left;color:var(--text-2)}
+.article-wrap th{background:var(--bg-2);color:var(--text);font-weight:600}
+.table-scroll{overflow-x:auto}
+.article-wrap pre{background:var(--bg-2);border:1px solid var(--border);border-radius:10px;padding:16px 18px;overflow-x:auto;margin:20px 0;font-size:13px;line-height:1.6}
+.article-wrap pre code{background:none;padding:0}
+.bitbar{display:flex;margin:24px 0 6px;border-radius:8px;overflow:hidden;border:1px solid var(--border);font-size:13px;font-weight:600;text-align:center}
+.bitbar div{padding:14px 8px;color:var(--text)}
+.bitbar .b1{flex:41;background:var(--accent-light);color:var(--accent-text)}
+.bitbar .b2{flex:23;background:var(--bg-2)}
+.bitnote{font-size:12px;color:var(--text-3);margin-bottom:24px}
+.guide-list{margin:12px 0 0 20px}
+.guide-list li{margin:6px 0;font-size:14px}
+</style>
+<link rel="canonical" href="https://instatimestamp.com/how-instagram-shortcodes-work.html">
+</head>
+<body>
+
+<nav class="nav">
+  <a href="/" class="nav-logo">
+    <div class="nav-logo-icon">IT</div>
+    InstaTimestamp
+  </a>
+  <div class="nav-links">
+    <a href="/#how-it-works">How it works</a>
+    <a href="/#features">Features</a>
+    <a href="/instagram-competitor-posting-time.html" class="nav-cta">Free analyzer</a>
+  </div>
+</nav>
+
+<div class="article-wrap">
+
+  <div class="article-meta">
+    <span class="article-tag">Guide</span>
+    <span class="article-date">Published December 2026</span>
+    <span class="article-read">· 5 min read</span>
+  </div>
+
+  <h1>How Instagram Post Shortcodes Work</h1>
+
+
+  <p class="article-intro">Every Instagram post link has a short code in it, like <code>CGGOHDXhhK-</code>. It looks random, but the date the post was made is hidden inside it. This guide shows how to read that date by hand, one step at a time, so you can see exactly what a timestamp checker is doing.</p>
+
+  <h2>What is a shortcode?</h2>
+
+  <p>It is the part of a post link after <code>/p/</code> or <code>/reel/</code>. In <code>instagram.com/p/CGGOHDXhhK-/</code> the shortcode is <code>CGGOHDXhhK-</code>. It is a short way of writing the post's long numeric ID. Instagram turns the big number into letters, digits, a dash and an underscore so the link stays short.</p>
+
+  <p>The example in this guide uses the shortcode <code>CGGOHDXhhK-</code> (the link <code>instagram.com/p/CGGOHDXhhK-/</code>). It comes from a <a href="https://ws-dl.blogspot.com/2021/02/2021-02-20-creation-time-and-published.html" rel="noopener" target="_blank">2021 technical write-up</a> that published the post's ID and its stored time, so we can check our decoding against it.</p>
+
+  <h2>Step 1: turn the letters into numbers</h2>
+
+  <p>The shortcode uses 64 symbols. Each symbol stands for a number from 0 to 63:</p>
+
+  <ul>
+    <li><code>A</code> to <code>Z</code> are 0 to 25</li>
+    <li><code>a</code> to <code>z</code> are 26 to 51</li>
+    <li><code>0</code> to <code>9</code> are 52 to 61</li>
+    <li><code>-</code> is 62 and <code>_</code> is 63</li>
+  </ul>
+
+  <p>Capital and small letters are different symbols, so the code is case-sensitive. For our example:</p>
+
+  <div class="table-scroll"><table>
+    <tr><th>Symbol</th><td>C</td><td>G</td><td>G</td><td>O</td><td>H</td><td>D</td><td>X</td><td>h</td><td>h</td><td>K</td><td>-</td></tr>
+    <tr><th>Number</th><td>2</td><td>6</td><td>6</td><td>14</td><td>7</td><td>3</td><td>23</td><td>33</td><td>33</td><td>10</td><td>62</td></tr>
+  </table></div>
+
+  <h2>Step 2: read it as a base-64 number</h2>
+
+  <p>We read these numbers the same way we read the digits of 345 (3×100 + 4×10 + 5), except every place is worth 64 times the one on its right instead of 10 times. Start at zero. For each symbol, multiply what you have by 64 and add the symbol's number. After all 11 symbols you get the post ID:</p>
+
+  <p><strong>2415680307434230462</strong></p>
+
+  <h2>Step 3: find the time inside the ID</h2>
+
+  <p>Inside the computer, that ID is a 64-bit number. The first 41 bits hold a time. The last 23 bits hold other internal values.</p>
+
+  <div class="bitbar"><div class="b1">41 bits: time</div><div class="b2">23 bits: other</div></div>
+  <p class="bitnote">The 64 bits of the example ID. Not drawn to exact scale.</p>
+
+  <p>Instagram's engineering team described this design in a 2012 post, <a href="https://instagram-engineering.com/sharding-ids-at-instagram-1cf5a71e5a5c" rel="noopener" target="_blank">Sharding &amp; IDs at Instagram</a>: each ID is 64 bits, and the first 41 bits are a time in milliseconds. The 2021 research write-up credited below used the same layout to decode real posts. The decoder only needs the time part.</p>
+
+  <p>To get the time part, drop the last 23 bits. That is the same as dividing by 2<sup>23</sup> (8,388,608) and ignoring the remainder. For our ID, the result is <strong>287,971,533,231</strong>. This is a count of milliseconds.</p>
+
+  <h2>Step 4: add the starting date</h2>
+
+  <p>That count does not start at 1970. It starts at a date Instagram chose for its IDs and has never published, so researchers estimated it from real posts. In a 2021 study of 1,000 posts, about three in four pointed to 21:07:00 or 21:07:01 UTC on 24 August 2011. Tools, including ours, use 21:07:01.721 UTC, which is <strong>1,314,220,021,721</strong> milliseconds in Unix time. Because the start date is an estimate, a decoded time can be off by about a second. Add the two numbers:</p>
+
+  <p>287,971,533,231 + 1,314,220,021,721 = <strong>1,602,191,554,952</strong> milliseconds</p>
+
+  <p>Convert that to a date and you get <strong>8 October 2020, 21:12:34.952 UTC</strong>. The time stored by that post, as reported in the write-up, was 1,602,191,554 seconds. That is 21:12:34 UTC, the same second.</p>
+
+  <h2>Check it yourself in Python</h2>
+
+<pre><code>ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+shortcode = "CGGOHDXhhK-"
+
+n = 0
+for ch in shortcode:
+    n = n * 64 + ALPHABET.index(ch)
+
+ms = (n >> 23) + 1314220021721
+print(n)   # 2415680307434230462
+print(ms)  # 1602191554952  (8 Oct 2020, 21:12:34 UTC)</code></pre>
+
+  <p>This is the same calculation the <a href="/">InstaTimestamp checker</a> runs in your browser. The link is not sent to our application server for decoding.</p>
+
+  <h2>What a shortcode can and cannot tell you</h2>
+
+  <ul>
+    <li><strong>It can tell you</strong> when Instagram created the post's ID, in UTC, to about the second. This can be a little earlier than the moment the post appeared. See <a href="/instagram-post-time-vs-photo-creation-time.html">post time vs. photo creation time</a>.</li>
+    <li><strong>It cannot tell you</strong> the poster's timezone, whether the post was public at that time, or whether the content is real or was posted first on Instagram. To turn UTC into a local time, see our guide on <a href="/convert-instagram-timestamp-to-local-time.html">converting timestamps</a>.</li>
+    <li><strong>It does not work for Stories.</strong> Story links use a different format and expire. InstaTimestamp does not support them.</li>
+  </ul>
+
+  <h2>Why a link does not decode</h2>
+
+  <ul>
+    <li>You pasted a profile link, not a post link.</li>
+    <li>A letter's case was changed. <code>h</code> and <code>H</code> are different symbols.</li>
+    <li>The link copied from the app has extra text after a question mark. Everything after the <code>?</code> is tracking and can be ignored.</li>
+    <li>The decoded date looks impossible, such as before 2010 or in the future. Do not trust that result. Compare it with the date shown on the post.</li>
+  </ul>
+
+  <h2>Common questions</h2>
+
+  <h3>Are all shortcodes 11 characters long?</h3>
+  <p>No. Many recent ones are about that long, but older posts can have shorter codes because their ID numbers are smaller. The InstaTimestamp checker accepts codes from 8 to 14 characters.</p>
+
+  <h3>Does decoding a shortcode contact Instagram?</h3>
+  <p>No. It is arithmetic on the text of a link you already have. It does not log in to anything, and it does not load the post.</p>
+
+  <h3>Can a private account&#x27;s post be decoded?</h3>
+  <p>If you have the link, the time part can be decoded. That only gives you a time. It does not let you see the private post.</p>
+
+  <h3>Why does the calculation start in 2011?</h3>
+  <p>Instagram counts the time inside its IDs from a start date it picked and has never published. Researchers estimated it as 24 August 2011, at about 21:07 UTC. That is why we add that date&#x27;s Unix time at the end of the calculation.</p>
+
+  <h2>Sources and further reading</h2>
+
+  <p>This guide builds on the work below. The explanations are written in our own words, and the worked examples were checked against the sources.</p>
+
+  <ul><li><a href="https://ws-dl.blogspot.com/2021/02/2021-02-20-creation-time-and-published.html" rel="noopener" target="_blank">Creation Time and Published Time Are Not the Same: Estimating the Instagram Epoch (2021)</a>. A research write-up from Old Dominion University that compares the time inside shortcodes with the published time.</li><li><a href="https://instagram-engineering.com/sharding-ids-at-instagram-1cf5a71e5a5c" rel="noopener" target="_blank">Sharding &amp; IDs at Instagram (Instagram Engineering)</a>. The 2012 engineering post that the research write-up cites for how the 64-bit ID is built.</li><li><a href="https://trevorfox.com/instagram-post-date-finder/" rel="noopener" target="_blank">Instagram Post Date Finder (Trevor Fox)</a>. A free tool that decodes a post date from its link, with notes on deleted posts and timezones.</li><li><a href="https://redact.dev/tools/instagram-date-extractor" rel="noopener" target="_blank">Instagram Date Extractor (redact.dev)</a>. A browser-based date tool that reads the ID from the link.</li></ul>
+
+
+  <div class="cta-box">
+    <h3>Try it right now — it's free</h3>
+    <p>Paste any Instagram post or reel URL and get the exact timestamp in seconds.</p>
+    <a href="/" class="cta-btn">Check a post →</a>
+  </div>
+
+  <hr>
+
+  <div class="author-box">
+    <div class="author-avatar">IT</div>
+    <div>
+      <div class="author-name">InstaTimestamp</div>
+      <div class="author-bio">Independent tools and guides for understanding Instagram timestamps and image sizing.</div>
+    </div>
+  </div>
+
+  <div class="related">
+    <div class="related-title">Keep reading</div>
+    <a href="/instagram-post-time-vs-photo-creation-time.html" class="related-card">
+      <span class="related-card-icon">🕰️</span>
+      <div>
+        <div class="related-card-text">Instagram Post Time vs. Photo Creation Time</div>
+        <div class="related-card-meta">Which date does the shortcode really give you?</div>
+      </div>
+      <span class="related-card-arrow">→</span>
+    </a>
+    <a href="/convert-instagram-timestamp-to-local-time.html" class="related-card">
+      <span class="related-card-icon">🌍</span>
+      <div>
+        <div class="related-card-text">How to Convert an Instagram Timestamp to Your Local Time</div>
+        <div class="related-card-meta">Turn the UTC result into your own clock</div>
+      </div>
+      <span class="related-card-arrow">→</span>
+    </a>
+    <ul class="guide-list"><li><a href="/blog.html">How to Find the Exact Time an Instagram Post Was Made</a></li><li><a href="/check-when-a-competitor-posts-on-instagram.html">How to Check When a Competitor Publishes on Instagram</a></li><li><a href="/find-original-date-of-old-instagram-post.html">How to Find the Original Date of an Old Instagram Post</a></li><li><a href="/instagram-reels-vs-feed-post-timestamps.html">Instagram Reels and Feed Post Timestamp Differences</a></li><li><a href="/keep-a-record-of-instagram-post-times.html">How to Keep a Record of Instagram Post Publication Times</a></li></ul>
+  </div>
+
+</div>
+
+<button class="theme-float" id="themeFloat" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo"><em>Insta</em>Timestamp</div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/#features">Features</a>
+      <a href="/instagram-competitor-posting-time.html">Competitor analyzer</a>
+      <a href="/privacy.html">Privacy policy</a>
+    </div>
+    <div class="footer-copy">© 2026 InstaTimestamp. All rights reserved. Not affiliated with Instagram or Meta.</div>
+  </div>
+<nav aria-label="Site information" style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:20px auto 0;padding:12px 20px;max-width:1100px;border-top:1px solid rgba(127,127,127,.28);font-size:13px"><a href="/about.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">About</a><a href="/contact.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Contact</a><a href="/terms.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Terms</a><a href="/privacy.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Privacy</a></nav>
+</footer>
+
+<script>
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  const next = isDark ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  document.getElementById('themeFloat').textContent = next === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem('theme', next);
+}
+(function() {
+  const saved = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  const btn = document.getElementById('themeFloat');
+  if (btn) btn.textContent = saved === 'dark' ? '☀️' : '🌙';
+})();
+</script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "314567a59db8422e8a6dcffc4d509dec"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

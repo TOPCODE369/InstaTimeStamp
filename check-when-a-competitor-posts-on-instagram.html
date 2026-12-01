@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5196914733161173" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check When a Competitor Posts on Instagram — InstaTimestamp</title>
+  <meta name="description" content="Find out which days and hours a competitor posts on Instagram, using public post links. Step-by-step method, a spreadsheet formula and the mistakes to avoid." />
+  <meta name="keywords" content="check competitor instagram posting time, when do competitors post on instagram, instagram competitor analysis posting schedule" />
+  <meta name="author" content="InstaTimestamp" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="How to Check When a Competitor Publishes on Instagram" />
+  <meta property="og:description" content="Find out which days and hours a competitor posts on Instagram, using public post links. Step-by-step method, a spreadsheet formula and the mistakes to avoid." />
+  <meta property="og:url" content="https://instatimestamp.com/check-when-a-competitor-posts-on-instagram.html" />
+  <meta property="og:type" content="article" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-2: #f9fafb;
+  --border: #e5e7eb;
+  --text: #0f0f0f;
+  --text-2: #4b5563;
+  --text-3: #9ca3af;
+  --accent: #4f46e5;
+  --accent-light: #eef2ff;
+  --accent-text: #4f46e5;
+  --nav-bg: rgba(255,255,255,0.92);
+  --footer-bg: #0f0f0f;
+  --footer-text: #ffffff;
+  --footer-muted: #6b7280;
+  --footer-link: #9ca3af;
+}
+
+[data-theme="dark"] {
+  --bg: #0f0f0f;
+  --bg-2: #1a1a1a;
+  --border: #2a2a2a;
+  --text: #f5f5f5;
+  --text-2: #a0a0a0;
+  --text-3: #666666;
+  --accent: #6366f1;
+  --accent-light: rgba(99,102,241,0.12);
+  --accent-text: #818cf8;
+  --nav-bg: rgba(15,15,15,0.92);
+  --footer-bg: #0a0a0a;
+  --footer-text: #f5f5f5;
+  --footer-muted: #666666;
+  --footer-link: #666666;
+}
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg); color: var(--text);
+  font-size: 15px; line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--nav-bg); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px; height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 9px;
+  font-size: 16px; font-weight: 700; color: var(--text);
+  letter-spacing: -0.02em; text-decoration: none;
+}
+.nav-logo-icon {
+  width: 30px; height: 30px; background: var(--accent); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 14px; font-weight: 800;
+}
+.nav-links { display: flex; align-items: center; gap: 24px; }
+.nav-links a { font-size: 14px; color: var(--text-2); font-weight: 500; transition: color 0.15s; text-decoration: none; }
+.nav-links a:hover { color: var(--text); }
+.nav-cta { background: var(--text) !important; color: var(--bg) !important; padding: 7px 16px; border-radius: 6px; font-size: 13px !important; font-weight: 600 !important; }
+
+.article-wrap { max-width: 720px; margin: 0 auto; padding: 60px 24px 80px; }
+.article-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+.article-tag { background: var(--accent-light); color: var(--accent-text); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 4px; letter-spacing: 0.06em; text-transform: uppercase; }
+.article-date { font-size: 13px; color: var(--text-3); }
+.article-read { font-size: 13px; color: var(--text-3); }
+
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.15; color: var(--text); margin-bottom: 20px; }
+.article-intro { font-size: 17px; color: var(--text-2); line-height: 1.75; margin-bottom: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--border); }
+h2 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); margin: 40px 0 14px; }
+h3 { font-size: 1.05rem; font-weight: 600; color: var(--text); margin: 28px 0 10px; }
+p { color: var(--text-2); margin-bottom: 18px; line-height: 1.8; }
+ul, ol { color: var(--text-2); padding-left: 22px; margin-bottom: 18px; }
+ul li, ol li { margin-bottom: 8px; line-height: 1.7; }
+strong { color: var(--text); font-weight: 600; }
+
+.callout { background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 28px 0; }
+.callout p { color: var(--accent-text); margin: 0; font-size: 14px; }
+
+.step-block { background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin: 20px 0; }
+.step-block-num { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 6px; }
+.step-block h3 { margin: 0 0 8px; font-size: 15px; }
+.step-block p { margin: 0; font-size: 13px; }
+
+.cta-box { background: var(--accent); border-radius: 16px; padding: 32px; text-align: center; margin: 48px 0; }
+.cta-box h3 { color: white; font-size: 1.2rem; margin-bottom: 8px; }
+.cta-box p { color: rgba(255,255,255,0.8); margin-bottom: 20px; font-size: 14px; }
+.cta-btn { display: inline-block; background: white; color: var(--accent); font-size: 14px; font-weight: 700; padding: 12px 28px; border-radius: 8px; text-decoration: none; transition: opacity 0.15s; }
+.cta-btn:hover { opacity: 0.9; }
+
+hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+.author-box { display: flex; align-items: center; gap: 16px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-top: 48px; }
+.author-avatar { width: 48px; height: 48px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; font-weight: 800; flex-shrink: 0; }
+.author-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+.author-bio { font-size: 13px; color: var(--text-3); }
+
+/* RELATED ARTICLES */
+.related { margin-top: 48px; }
+.related-title { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); margin-bottom: 16px; }
+.related-card {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 18px;
+  background: var(--bg-2); border: 1px solid var(--border);
+  border-radius: 10px; text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  color: var(--text);
+}
+.related-card:hover { border-color: var(--accent); box-shadow: 0 2px 12px var(--accent-light); }
+.related-card-icon { font-size: 20px; flex-shrink: 0; }
+.related-card-text { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.related-card-meta { font-size: 12px; color: var(--text-3); }
+.related-card-arrow { margin-left: auto; color: var(--text-3); font-size: 16px; flex-shrink: 0; }
+
+.theme-float { position: fixed; bottom: 28px; right: 28px; z-index: 999; width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid var(--border); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 4px 20px rgba(0,0,0,0.18); transition: transform 0.2s, box-shadow 0.2s; background: var(--bg); }
+.theme-float:hover { transform: scale(1.12) rotate(-10deg); box-shadow: 0 8px 28px rgba(0,0,0,0.22); }
+
+.footer { background: var(--footer-bg); color: var(--footer-text); padding: 40px 24px; }
+.footer-inner { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-logo { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
+.footer-logo em { color: #818cf8; font-style: normal; }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { font-size: 13px; color: var(--footer-link); transition: color 0.15s; text-decoration: none; }
+.footer-links a:hover { color: var(--footer-text); }
+.footer-copy { font-size: 12px; color: var(--footer-muted); width: 100%; margin-top: 8px; }
+
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+}
+</style>
+<style>
+.article-wrap table{width:100%;border-collapse:collapse;margin:24px 0;font-size:14px}
+.article-wrap th,.article-wrap td{border:1px solid var(--border);padding:10px 12px;text-align:left;color:var(--text-2)}
+.article-wrap th{background:var(--bg-2);color:var(--text);font-weight:600}
+.table-scroll{overflow-x:auto}
+.article-wrap pre{background:var(--bg-2);border:1px solid var(--border);border-radius:10px;padding:16px 18px;overflow-x:auto;margin:20px 0;font-size:13px;line-height:1.6}
+.article-wrap pre code{background:none;padding:0}
+.bitbar{display:flex;margin:24px 0 6px;border-radius:8px;overflow:hidden;border:1px solid var(--border);font-size:13px;font-weight:600;text-align:center}
+.bitbar div{padding:14px 8px;color:var(--text)}
+.bitbar .b1{flex:41;background:var(--accent-light);color:var(--accent-text)}
+.bitbar .b2{flex:23;background:var(--bg-2)}
+.bitnote{font-size:12px;color:var(--text-3);margin-bottom:24px}
+.guide-list{margin:12px 0 0 20px}
+.guide-list li{margin:6px 0;font-size:14px}
+</style>
+<link rel="canonical" href="https://instatimestamp.com/check-when-a-competitor-posts-on-instagram.html">
+</head>
+<body>
+
+<nav class="nav">
+  <a href="/" class="nav-logo">
+    <div class="nav-logo-icon">IT</div>
+    InstaTimestamp
+  </a>
+  <div class="nav-links">
+    <a href="/#how-it-works">How it works</a>
+    <a href="/#features">Features</a>
+    <a href="/instagram-competitor-posting-time.html" class="nav-cta">Free analyzer</a>
+  </div>
+</nav>
+
+<div class="article-wrap">
+
+  <div class="article-meta">
+    <span class="article-tag">Guide</span>
+    <span class="article-date">Published December 2026</span>
+    <span class="article-read">· 5 min read</span>
+  </div>
+
+  <h1>How to Check When a Competitor Publishes on Instagram</h1>
+
+
+  <p class="article-intro">If you know when a competitor posts, you can see their routine and test your own times against it. You do not need a paid tool. You only need a set of their public post links and a way to read the time from each one. This guide shows the full process and the mistakes to avoid.</p>
+
+  <h2>What you will get from this</h2>
+
+  <p>From about 10 to 20 recent posts you can see which days they publish, which hours they favour and how often they post. You will not see their results. Posting time says nothing about reach or engagement, and a small sample can mislead you. Treat the result as a clue to test, not as a rule.</p>
+
+  <h2>Step 1: pick a few accounts</h2>
+
+  <p>Choose 2 or 3 public accounts in your niche. A mix works best: one larger account, one similar in size to yours and one you admire. Use public posts only.</p>
+
+  <h2>Step 2: collect recent post links</h2>
+
+  <ul>
+    <li><strong>On mobile:</strong> open the post, tap the three dots, then Copy link.</li>
+    <li><strong>On desktop:</strong> copy the address from your browser's address bar.</li>
+  </ul>
+
+  <p>Take the latest 10 to 20 feed posts and Reels per account. Skip pinned posts. They stay at the top of the profile no matter when they were made, and they can be much older than the rest.</p>
+
+  <h2>Step 3: decode each link</h2>
+
+  <p>Use the <a href="/instagram-competitor-posting-time.html">competitor posting-time analyzer</a>. Paste up to 10 links at a time. It groups the posts by weekday and hour. If you prefer to work by hand, decode each link with the <a href="/">timestamp checker</a> and note the UTC time.</p>
+
+  <h2>Step 4: put everything in one timezone</h2>
+
+  <p>Decoded times start in UTC. Convert all of them to the timezone of your audience, not the competitor's. If most of your followers are in India, use IST. Our guide to <a href="/convert-instagram-timestamp-to-local-time.html">converting to local time</a> shows how, including the daylight saving trap.</p>
+
+  <h2>Step 5: count by day and hour</h2>
+
+  <p>Put the times in a spreadsheet. Add one column for the weekday and one for the hour. If the local time is in column B, use:</p>
+
+<pre><code>=TEXT(B2,"dddd")        (weekday name)
+=HOUR(B2)               (hour from 0 to 23)
+=COUNTIF(D:D,18)        (hours in column D; counts posts at 18:00 to 18:59)</code></pre>
+
+  <h2>A made-up example</h2>
+
+  <p>This table is invented to show how to read the results. It is not real data.</p>
+
+  <div class="table-scroll"><table>
+    <tr><th>Weekday</th><th>Posts</th><th>Most common hour</th></tr>
+    <tr><td>Monday</td><td>2</td><td>18:00</td></tr>
+    <tr><td>Wednesday</td><td>3</td><td>18:00</td></tr>
+    <tr><td>Friday</td><td>3</td><td>12:00</td></tr>
+    <tr><td>Sunday</td><td>2</td><td>20:00</td></tr>
+  </table></div>
+
+  <p>The pattern here is three evening posts on weekdays and a lunchtime post on Friday. With only 10 posts, it is a hint. You would need more posts, and more accounts, before treating it as a habit.</p>
+
+  <h2>What to do with the result</h2>
+
+  <ul>
+    <li><strong>Test, don't copy.</strong> Post at similar times for a few weeks and compare against your own insights.</li>
+    <li><strong>Check the gaps.</strong> If every competitor posts at 18:00, that hour may be crowded. A quieter hour may suit you better.</li>
+    <li><strong>Add outside research.</strong> Our guide to the <a href="/best-time-to-post-on-instagram.html">best time to post on Instagram</a> summarises published studies to compare against.</li>
+  </ul>
+
+  <h2>Things that can mislead you</h2>
+
+  <ul>
+    <li><strong>Small samples.</strong> Ten posts can all land at the same hour by luck.</li>
+    <li><strong>Scheduled posts.</strong> A team may use a scheduling tool, so the hour is a planned slot. That is still their choice, but it does not show when the person was online.</li>
+    <li><strong>Different timezones.</strong> A competitor may aim at a different country than you do.</li>
+    <li><strong>Time of year.</strong> Posting habits change around holidays and sales.</li>
+  </ul>
+
+  <p>Keep to public posts and to what you can see. This method uses only the links you supply, and it does not need anyone's login or private data.</p>
+
+  <h2>Make it a routine</h2>
+
+  <p>One check is a snapshot. A habit shows change. Once a month, collect the newest 10 links for each account and add them to the same spreadsheet. After three months you can see whether a competitor moved its hours, posted more often before a sale or went quiet at certain times.</p>
+
+  <p>Keep a column for the format, such as photo, carousel or Reel. When you sort by format, you may find that Reels go out at a different hour from photos. That is a more useful finding than one blended average.</p>
+
+  <h2>Other ways to learn a competitor's schedule</h2>
+
+  <ul>
+    <li><strong>Post notifications.</strong> Social Media Examiner describes turning on notifications for an account so you see each time it posts. You learn when you saw the post, not the exact time, but it needs no tools.</li>
+    <li><strong>Paid analytics tools.</strong> Tools such as NapoleonCat and mLabs report when competitors post, along with likes and comments. Our method covers timing only, but it is free.</li>
+    <li><strong>Small test steps.</strong> Shopify's guide suggests shifting your own posting time by an hour from one week to the next and comparing the results, instead of copying someone else's hour.</li>
+  </ul>
+
+  <p>Keep in mind what the experts say about timing. Search Engine Journal compared several studies and found they each name a different best time, and Shopify's guide notes that content quality likely matters more than the hour. A competitor's schedule is one input, not an answer.</p>
+
+  <h2>Common questions</h2>
+
+  <h3>How many posts do I need?</h3>
+  <p>Ten posts give a rough idea. Twenty or more per account give a clearer picture. The analyzer takes 10 links at a time, so you can run it twice and compare.</p>
+
+  <h3>Should I look at Reels and feed posts separately?</h3>
+  <p>If you can, yes. Some accounts post Reels at different hours from photos. Collect links for each format and compare them.</p>
+
+  <h3>Does posting at the same hour as a competitor help me?</h3>
+  <p>Not by itself. Reach depends on many things, including content, audience and Instagram&#x27;s recommendations. Use the result as an idea to test.</p>
+
+  <h3>Is it fine to do this?</h3>
+  <p>This method uses public links you supply, and it needs no login or private data. Use it for research and respect Instagram&#x27;s rules and other people&#x27;s privacy.</p>
+
+  <h2>Sources and further reading</h2>
+
+  <p>This guide builds on the work below. The explanations are written in our own words, and the worked examples were checked against the sources.</p>
+
+  <ul><li><a href="https://www.socialmediaexaminer.com/?p=112684" rel="noopener" target="_blank">Are you using Instagram for your business? (Social Media Examiner)</a>. Includes a tip on getting notifications when a competitor posts.</li><li><a href="https://www.shopify.com/ca/blog/time-post-instagram" rel="noopener" target="_blank">The best time to post on Instagram (Shopify)</a>. Explains why posting times need testing and why content matters at least as much as timing.</li><li><a href="https://www.searchenginejournal.com/the-best-time-to-post-on-instagram/492413/" rel="noopener" target="_blank">The best time to post on Instagram (Search Engine Journal)</a>. Compares several studies and shows they disagree, so you should test for your own audience.</li><li><a href="https://napoleoncat.com/blog/analyze-competitors-on-instagram/" rel="noopener" target="_blank">How to analyze competitors on Instagram (NapoleonCat)</a>. An example of a paid tool that reports competitor activity.</li></ul>
+
+
+  <div class="cta-box">
+    <h3>Try it right now — it's free</h3>
+    <p>Paste any Instagram post or reel URL and get the exact timestamp in seconds.</p>
+    <a href="/" class="cta-btn">Check a post →</a>
+  </div>
+
+  <hr>
+
+  <div class="author-box">
+    <div class="author-avatar">IT</div>
+    <div>
+      <div class="author-name">InstaTimestamp</div>
+      <div class="author-bio">Independent tools and guides for understanding Instagram timestamps and image sizing.</div>
+    </div>
+  </div>
+
+  <div class="related">
+    <div class="related-title">Keep reading</div>
+    <a href="/instagram-competitor-posting-time.html" class="related-card">
+      <span class="related-card-icon">📊</span>
+      <div>
+        <div class="related-card-text">Competitor Posting Time Analyzer</div>
+        <div class="related-card-meta">Group up to 10 links by day and hour</div>
+      </div>
+      <span class="related-card-arrow">→</span>
+    </a>
+    <a href="/convert-instagram-timestamp-to-local-time.html" class="related-card">
+      <span class="related-card-icon">🌍</span>
+      <div>
+        <div class="related-card-text">How to Convert an Instagram Timestamp to Your Local Time</div>
+        <div class="related-card-meta">Convert every time to one timezone</div>
+      </div>
+      <span class="related-card-arrow">→</span>
+    </a>
+    <ul class="guide-list"><li><a href="/blog.html">How to Find the Exact Time an Instagram Post Was Made</a></li><li><a href="/how-instagram-shortcodes-work.html">How Instagram Post Shortcodes Work</a></li><li><a href="/instagram-post-time-vs-photo-creation-time.html">Instagram Post Time vs. Photo Creation Time</a></li><li><a href="/find-original-date-of-old-instagram-post.html">How to Find the Original Date of an Old Instagram Post</a></li><li><a href="/instagram-reels-vs-feed-post-timestamps.html">Instagram Reels and Feed Post Timestamp Differences</a></li><li><a href="/keep-a-record-of-instagram-post-times.html">How to Keep a Record of Instagram Post Publication Times</a></li></ul>
+  </div>
+
+</div>
+
+<button class="theme-float" id="themeFloat" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo"><em>Insta</em>Timestamp</div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/#features">Features</a>
+      <a href="/instagram-competitor-posting-time.html">Competitor analyzer</a>
+      <a href="/privacy.html">Privacy policy</a>
+    </div>
+    <div class="footer-copy">© 2026 InstaTimestamp. All rights reserved. Not affiliated with Instagram or Meta.</div>
+  </div>
+<nav aria-label="Site information" style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:20px auto 0;padding:12px 20px;max-width:1100px;border-top:1px solid rgba(127,127,127,.28);font-size:13px"><a href="/about.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">About</a><a href="/contact.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Contact</a><a href="/terms.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Terms</a><a href="/privacy.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Privacy</a></nav>
+</footer>
+
+<script>
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  const next = isDark ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  document.getElementById('themeFloat').textContent = next === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem('theme', next);
+}
+(function() {
+  const saved = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  const btn = document.getElementById('themeFloat');
+  if (btn) btn.textContent = saved === 'dark' ? '☀️' : '🌙';
+})();
+</script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "314567a59db8422e8a6dcffc4d509dec"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

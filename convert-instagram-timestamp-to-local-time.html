@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5196914733161173" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convert an Instagram Timestamp to Local Time — InstaTimestamp</title>
+  <meta name="description" content="An Instagram post time decodes to UTC. Convert it to IST, EST, PST or any local time with a worked example, a spreadsheet formula and daylight saving tips." />
+  <meta name="keywords" content="convert instagram timestamp, instagram post time local timezone, instagram utc to ist, instagram post time zone" />
+  <meta name="author" content="InstaTimestamp" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="How to Convert an Instagram Timestamp to Your Local Time" />
+  <meta property="og:description" content="An Instagram post time decodes to UTC. Convert it to IST, EST, PST or any local time with a worked example, a spreadsheet formula and daylight saving tips." />
+  <meta property="og:url" content="https://instatimestamp.com/convert-instagram-timestamp-to-local-time.html" />
+  <meta property="og:type" content="article" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-2: #f9fafb;
+  --border: #e5e7eb;
+  --text: #0f0f0f;
+  --text-2: #4b5563;
+  --text-3: #9ca3af;
+  --accent: #4f46e5;
+  --accent-light: #eef2ff;
+  --accent-text: #4f46e5;
+  --nav-bg: rgba(255,255,255,0.92);
+  --footer-bg: #0f0f0f;
+  --footer-text: #ffffff;
+  --footer-muted: #6b7280;
+  --footer-link: #9ca3af;
+}
+
+[data-theme="dark"] {
+  --bg: #0f0f0f;
+  --bg-2: #1a1a1a;
+  --border: #2a2a2a;
+  --text: #f5f5f5;
+  --text-2: #a0a0a0;
+  --text-3: #666666;
+  --accent: #6366f1;
+  --accent-light: rgba(99,102,241,0.12);
+  --accent-text: #818cf8;
+  --nav-bg: rgba(15,15,15,0.92);
+  --footer-bg: #0a0a0a;
+  --footer-text: #f5f5f5;
+  --footer-muted: #666666;
+  --footer-link: #666666;
+}
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg); color: var(--text);
+  font-size: 15px; line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--nav-bg); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px; height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 9px;
+  font-size: 16px; font-weight: 700; color: var(--text);
+  letter-spacing: -0.02em; text-decoration: none;
+}
+.nav-logo-icon {
+  width: 30px; height: 30px; background: var(--accent); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 14px; font-weight: 800;
+}
+.nav-links { display: flex; align-items: center; gap: 24px; }
+.nav-links a { font-size: 14px; color: var(--text-2); font-weight: 500; transition: color 0.15s; text-decoration: none; }
+.nav-links a:hover { color: var(--text); }
+.nav-cta { background: var(--text) !important; color: var(--bg) !important; padding: 7px 16px; border-radius: 6px; font-size: 13px !important; font-weight: 600 !important; }
+
+.article-wrap { max-width: 720px; margin: 0 auto; padding: 60px 24px 80px; }
+.article-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+.article-tag { background: var(--accent-light); color: var(--accent-text); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 4px; letter-spacing: 0.06em; text-transform: uppercase; }
+.article-date { font-size: 13px; color: var(--text-3); }
+.article-read { font-size: 13px; color: var(--text-3); }
+
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.15; color: var(--text); margin-bottom: 20px; }
+.article-intro { font-size: 17px; color: var(--text-2); line-height: 1.75; margin-bottom: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--border); }
+h2 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); margin: 40px 0 14px; }
+h3 { font-size: 1.05rem; font-weight: 600; color: var(--text); margin: 28px 0 10px; }
+p { color: var(--text-2); margin-bottom: 18px; line-height: 1.8; }
+ul, ol { color: var(--text-2); padding-left: 22px; margin-bottom: 18px; }
+ul li, ol li { margin-bottom: 8px; line-height: 1.7; }
+strong { color: var(--text); font-weight: 600; }
+
+.callout { background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 28px 0; }
+.callout p { color: var(--accent-text); margin: 0; font-size: 14px; }
+
+.step-block { background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin: 20px 0; }
+.step-block-num { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 6px; }
+.step-block h3 { margin: 0 0 8px; font-size: 15px; }
+.step-block p { margin: 0; font-size: 13px; }
+
+.cta-box { background: var(--accent); border-radius: 16px; padding: 32px; text-align: center; margin: 48px 0; }
+.cta-box h3 { color: white; font-size: 1.2rem; margin-bottom: 8px; }
+.cta-box p { color: rgba(255,255,255,0.8); margin-bottom: 20px; font-size: 14px; }
+.cta-btn { display: inline-block; background: white; color: var(--accent); font-size: 14px; font-weight: 700; padding: 12px 28px; border-radius: 8px; text-decoration: none; transition: opacity 0.15s; }
+.cta-btn:hover { opacity: 0.9; }
+
+hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+.author-box { display: flex; align-items: center; gap: 16px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-top: 48px; }
+.author-avatar { width: 48px; height: 48px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; font-weight: 800; flex-shrink: 0; }
+.author-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+.author-bio { font-size: 13px; color: var(--text-3); }
+
+/* RELATED ARTICLES */
+.related { margin-top: 48px; }
+.related-title { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); margin-bottom: 16px; }
+.related-card {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 18px;
+  background: var(--bg-2); border: 1px solid var(--border);
+  border-radius: 10px; text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  color: var(--text);
+}
+.related-card:hover { border-color: var(--accent); box-shadow: 0 2px 12px var(--accent-light); }
+.related-card-icon { font-size: 20px; flex-shrink: 0; }
+.related-card-text { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.related-card-meta { font-size: 12px; color: var(--text-3); }
+.related-card-arrow { margin-left: auto; color: var(--text-3); font-size: 16px; flex-shrink: 0; }
+
+.theme-float { position: fixed; bottom: 28px; right: 28px; z-index: 999; width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid var(--border); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 4px 20px rgba(0,0,0,0.18); transition: transform 0.2s, box-shadow 0.2s; background: var(--bg); }
+.theme-float:hover { transform: scale(1.12) rotate(-10deg); box-shadow: 0 8px 28px rgba(0,0,0,0.22); }
+
+.footer { background: var(--footer-bg); color: var(--footer-text); padding: 40px 24px; }
+.footer-inner { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-logo { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
+.footer-logo em { color: #818cf8; font-style: normal; }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { font-size: 13px; color: var(--footer-link); transition: color 0.15s; text-decoration: none; }
+.footer-links a:hover { color: var(--footer-text); }
+.footer-copy { font-size: 12px; color: var(--footer-muted); width: 100%; margin-top: 8px; }
+
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+}
+</style>
+<style>
+.article-wrap table{width:100%;border-collapse:collapse;margin:24px 0;font-size:14px}
+.article-wrap th,.article-wrap td{border:1px solid var(--border);padding:10px 12px;text-align:left;color:var(--text-2)}
+.article-wrap th{background:var(--bg-2);color:var(--text);font-weight:600}
+.table-scroll{overflow-x:auto}
+.article-wrap pre{background:var(--bg-2);border:1px solid var(--border);border-radius:10px;padding:16px 18px;overflow-x:auto;margin:20px 0;font-size:13px;line-height:1.6}
+.article-wrap pre code{background:none;padding:0}
+.bitbar{display:flex;margin:24px 0 6px;border-radius:8px;overflow:hidden;border:1px solid var(--border);font-size:13px;font-weight:600;text-align:center}
+.bitbar div{padding:14px 8px;color:var(--text)}
+.bitbar .b1{flex:41;background:var(--accent-light);color:var(--accent-text)}
+.bitbar .b2{flex:23;background:var(--bg-2)}
+.bitnote{font-size:12px;color:var(--text-3);margin-bottom:24px}
+.guide-list{margin:12px 0 0 20px}
+.guide-list li{margin:6px 0;font-size:14px}
+</style>
+<link rel="canonical" href="https://instatimestamp.com/convert-instagram-timestamp-to-local-time.html">
+</head>
+<body>
+
+<nav class="nav">
+  <a href="/" class="nav-logo">
+    <div class="nav-logo-icon">IT</div>
+    InstaTimestamp
+  </a>
+  <div class="nav-links">
+    <a href="/#how-it-works">How it works</a>
+    <a href="/#features">Features</a>
+    <a href="/instagram-competitor-posting-time.html" class="nav-cta">Free analyzer</a>
+  </div>
+</nav>
+
+<div class="article-wrap">
+
+  <div class="article-meta">
+    <span class="article-tag">Guide</span>
+    <span class="article-date">Published December 2026</span>
+    <span class="article-read">· 5 min read</span>
+  </div>
+
+  <h1>How to Convert an Instagram Timestamp to Your Local Time</h1>
+
+
+  <p class="article-intro">When you decode an Instagram link, the time you get is in UTC, not in your timezone. That is where most mistakes happen. A post made on Thursday evening in New York is already Friday morning in Mumbai. This guide shows how to convert the time correctly, using one example you can check yourself.</p>
+
+  <h2>What UTC is, and why a decoded time uses it</h2>
+
+  <p>A post link hides a number that counts milliseconds from a fixed starting point. That number has no timezone inside it. It points to one exact moment, the same for everyone on Earth. We write that moment in UTC (Coordinated Universal Time). Converting it to local time simply means adding or subtracting your hours from UTC.</p>
+
+  <p>Researchers who compare posts across platforms use UTC for the same reason: a standard timezone makes dates from different services line up. Bellingcat's Uniform Timezone Extension is built on that idea, and developers have confirmed that Instagram's Unix timestamps are in UTC. Both are credited at the end of this guide.</p>
+
+  <h2>One example, seven clocks</h2>
+
+  <p>The shortcode <code>CGGOHDXhhK-</code> decodes to <strong>21:12:34 UTC on 8 October 2020</strong>. Here is that same instant on different clocks:</p>
+
+  <div class="table-scroll"><table>
+    <tr><th>Place</th><th>Offset in October 2020</th><th>Local date and time</th></tr>
+    <tr><td>UTC</td><td>+0:00</td><td>Thu 8 Oct, 21:12:34</td></tr>
+    <tr><td>India (IST)</td><td>+5:30</td><td>Fri 9 Oct, 02:42:34</td></tr>
+    <tr><td>New York (EDT)</td><td>−4:00</td><td>Thu 8 Oct, 17:12:34</td></tr>
+    <tr><td>Los Angeles (PDT)</td><td>−7:00</td><td>Thu 8 Oct, 14:12:34</td></tr>
+    <tr><td>London (BST)</td><td>+1:00</td><td>Thu 8 Oct, 22:12:34</td></tr>
+    <tr><td>Tokyo (JST)</td><td>+9:00</td><td>Fri 9 Oct, 06:12:34</td></tr>
+    <tr><td>Sydney (AEDT)</td><td>+11:00</td><td>Fri 9 Oct, 08:12:34</td></tr>
+  </table></div>
+
+  <div class="callout">
+    <p>Look at the dates. India, Japan and Australia are already on 9 October, while the US is still on the 8th. It is the same moment, but a different calendar day.</p>
+  </div>
+
+  <p>The example in this guide uses the shortcode <code>CGGOHDXhhK-</code> (the link <code>instagram.com/p/CGGOHDXhhK-/</code>). It comes from a <a href="https://ws-dl.blogspot.com/2021/02/2021-02-20-creation-time-and-published.html" rel="noopener" target="_blank">2021 technical write-up</a> that published the post's ID and its stored time, so we can check our decoding against it.</p>
+
+  <h2>Which local time do you actually need?</h2>
+
+  <ul>
+    <li><strong>Your own time.</strong> Best when you only want to know when something happened from your point of view.</li>
+    <li><strong>The poster's time.</strong> A decoded link cannot tell you this. The number holds no timezone, and Instagram does not store where the poster was. If you know where the account is based, you can use that timezone, but it is an assumption.</li>
+    <li><strong>Your audience's time.</strong> For marketing, convert to the timezone where most of your followers live. That is the clock that matters for when they saw the post.</li>
+  </ul>
+
+  <h2>Three ways to convert</h2>
+
+  <h3>Method 1: let the tool do it</h3>
+  <p>The <a href="/">InstaTimestamp checker</a> shows the time in UTC and in the timezone your browser is set to. Nothing to calculate. If you need a different timezone, use Method 2 or 3 on the UTC result.</p>
+
+  <h3>Method 2: do the arithmetic</h3>
+  <p>Local time = UTC + your offset. For India, the offset is +5:30. Take 21:12 and add 5 hours 30 minutes. That gives 26:42, which means 02:42 on the next day. Common offsets: UTC−5 (US Eastern, winter), UTC−8 (US Pacific, winter), UTC+0 (UK, winter), UTC+1 (Central Europe, winter), UTC+5:30 (India, all year), UTC+8 (China, Singapore).</p>
+
+  <h3>Method 3: use a spreadsheet</h3>
+  <p>If you have the time as Unix seconds in cell A2 (a 10-digit number such as 1602191554), this formula gives UTC. Add your offset in hours divided by 24, then format the cell as date and time:</p>
+<pre><code>=A2/86400 + DATE(1970,1,1)          (UTC)
+=A2/86400 + DATE(1970,1,1) + 5.5/24  (India time)</code></pre>
+  <p>If your number has 13 digits, it is in milliseconds. Divide it by 1000 first.</p>
+
+  <h2>The daylight saving trap</h2>
+
+  <p>In October 2020 London was on British Summer Time (UTC+1). The clocks there went back on the last Sunday of that month. So the same city has different offsets at different times of year. If you use a fixed rule like "London = UTC+0", your answer will be wrong for roughly half the year.</p>
+
+  <p>The US, UK, EU and Australia all use daylight saving, on different dates, and the southern hemisphere is the reverse of the north. India does not use it. When you can, pick a timezone by name (for example <code>Europe/London</code>) in your spreadsheet or tool instead of typing a fixed number.</p>
+
+  <h2>Mistakes to avoid</h2>
+
+  <ul>
+    <li><strong>Mixing up seconds and milliseconds.</strong> A 13-digit value is milliseconds. A 10-digit value is seconds.</li>
+    <li><strong>Forgetting the date can change.</strong> A one-line conversion can move a post to the next or previous day.</li>
+    <li><strong>Comparing times from different timezones.</strong> Convert everything to one timezone first.</li>
+    <li><strong>Leaving the timezone off.</strong> Always write it next to the time, such as "02:42 IST". A bare time can be read in several ways.</li>
+  </ul>
+
+  <p>If you are comparing posts for a campaign, a giveaway deadline or a dispute, write down the UTC time and the local time together. Our guide on <a href="/keep-a-record-of-instagram-post-times.html">keeping a record of post times</a> shows how.</p>
+
+  <h2>Common questions</h2>
+
+  <h3>Why does the decoded time not match the label Instagram shows?</h3>
+  <p>Instagram&#x27;s labels depend on the screen and on your device&#x27;s timezone. The decoded time is in UTC. Around midnight the two can fall on different calendar days. Convert both to the same timezone before you compare them.</p>
+
+  <h3>Does India use daylight saving time?</h3>
+  <p>No. India Standard Time is UTC+5:30 all year, so the offset never changes. That makes India one of the easier timezones to convert.</p>
+
+  <h3>Can I convert many posts at once?</h3>
+  <p>Yes. Paste the UTC times into a spreadsheet column and fill the formula down the column. The competitor analyzer also groups up to 10 links by day and hour for you.</p>
+
+  <h3>What if I was travelling when I posted?</h3>
+  <p>The decoded time knows nothing about where you were. If you want to compare it with your memory, use the timezone you were in at the time, and write that timezone down.</p>
+
+  <h2>Sources and further reading</h2>
+
+  <p>This guide builds on the work below. The explanations are written in our own words, and the worked examples were checked against the sources.</p>
+
+  <ul><li><a href="https://github.com/snarfed/granary/issues/127" rel="noopener" target="_blank">Instagram dates do not include timezone offset (GitHub issue)</a>. Developers discuss and confirm that Instagram timestamps are in UTC.</li><li><a href="https://awesome.ecosyste.ms/projects/github.com%2Fbellingcat%2Funiform-timezone" rel="noopener" target="_blank">Uniform Timezone Extension (Bellingcat)</a>. A browser extension that converts post times from several platforms into standard timezones.</li><li><a href="https://trevorfox.com/instagram-post-date-finder/" rel="noopener" target="_blank">Instagram Post Date Finder (Trevor Fox)</a>. A free tool that decodes a post date from its link, with notes on deleted posts and timezones.</li></ul>
+
+
+  <div class="cta-box">
+    <h3>Try it right now — it's free</h3>
+    <p>Paste any Instagram post or reel URL and get the exact timestamp in seconds.</p>
+    <a href="/" class="cta-btn">Check a post →</a>
+  </div>
+
+  <hr>
+
+  <div class="author-box">
+    <div class="author-avatar">IT</div>
+    <div>
+      <div class="author-name">InstaTimestamp</div>
+      <div class="author-bio">Independent tools and guides for understanding Instagram timestamps and image sizing.</div>
+    </div>
+  </div>
+
+  <div class="related">
+    <div class="related-title">Keep reading</div>
+    <a href="/how-instagram-shortcodes-work.html" class="related-card">
+      <span class="related-card-icon">🔢</span>
+      <div>
+        <div class="related-card-text">How Instagram Post Shortcodes Work</div>
+        <div class="related-card-meta">See how the time is hidden inside the link</div>
+      </div>
+      <span class="related-card-arrow">→</span>
+    </a>
+    <a href="/keep-a-record-of-instagram-post-times.html" class="related-card">
+      <span class="related-card-icon">🗂️</span>
+      <div>
+        <div class="related-card-text">How to Keep a Record of Instagram Post Publication Times</div>
+        <div class="related-card-meta">Write down times so they hold up later</div>
+      </div>
+      <span class="related-card-arrow">→</span>
+    </a>
+    <ul class="guide-list"><li><a href="/blog.html">How to Find the Exact Time an Instagram Post Was Made</a></li><li><a href="/instagram-post-time-vs-photo-creation-time.html">Instagram Post Time vs. Photo Creation Time</a></li><li><a href="/check-when-a-competitor-posts-on-instagram.html">How to Check When a Competitor Publishes on Instagram</a></li><li><a href="/find-original-date-of-old-instagram-post.html">How to Find the Original Date of an Old Instagram Post</a></li><li><a href="/instagram-reels-vs-feed-post-timestamps.html">Instagram Reels and Feed Post Timestamp Differences</a></li></ul>
+  </div>
+
+</div>
+
+<button class="theme-float" id="themeFloat" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo"><em>Insta</em>Timestamp</div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/#features">Features</a>
+      <a href="/instagram-competitor-posting-time.html">Competitor analyzer</a>
+      <a href="/privacy.html">Privacy policy</a>
+    </div>
+    <div class="footer-copy">© 2026 InstaTimestamp. All rights reserved. Not affiliated with Instagram or Meta.</div>
+  </div>
+<nav aria-label="Site information" style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:20px auto 0;padding:12px 20px;max-width:1100px;border-top:1px solid rgba(127,127,127,.28);font-size:13px"><a href="/about.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">About</a><a href="/contact.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Contact</a><a href="/terms.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Terms</a><a href="/privacy.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Privacy</a></nav>
+</footer>
+
+<script>
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  const next = isDark ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  document.getElementById('themeFloat').textContent = next === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem('theme', next);
+}
+(function() {
+  const saved = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  const btn = document.getElementById('themeFloat');
+  if (btn) btn.textContent = saved === 'dark' ? '☀️' : '🌙';
+})();
+</script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "314567a59db8422e8a6dcffc4d509dec"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

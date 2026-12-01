@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5196914733161173" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keep a Record of Instagram Post Times — InstaTimestamp</title>
+  <meta name="description" content="How to keep a reliable record of Instagram post times for disputes, giveaways and research, with a simple process and a free spreadsheet template." />
+  <meta name="keywords" content="record instagram post time, document instagram post date, instagram post evidence, instagram post log template" />
+  <meta name="author" content="InstaTimestamp" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="How to Keep a Record of Instagram Post Publication Times" />
+  <meta property="og:description" content="How to keep a reliable record of Instagram post times for disputes, giveaways and research, with a simple process and a free spreadsheet template." />
+  <meta property="og:url" content="https://instatimestamp.com/keep-a-record-of-instagram-post-times.html" />
+  <meta property="og:type" content="article" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-2: #f9fafb;
+  --border: #e5e7eb;
+  --text: #0f0f0f;
+  --text-2: #4b5563;
+  --text-3: #9ca3af;
+  --accent: #4f46e5;
+  --accent-light: #eef2ff;
+  --accent-text: #4f46e5;
+  --nav-bg: rgba(255,255,255,0.92);
+  --footer-bg: #0f0f0f;
+  --footer-text: #ffffff;
+  --footer-muted: #6b7280;
+  --footer-link: #9ca3af;
+}
+
+[data-theme="dark"] {
+  --bg: #0f0f0f;
+  --bg-2: #1a1a1a;
+  --border: #2a2a2a;
+  --text: #f5f5f5;
+  --text-2: #a0a0a0;
+  --text-3: #666666;
+  --accent: #6366f1;
+  --accent-light: rgba(99,102,241,0.12);
+  --accent-text: #818cf8;
+  --nav-bg: rgba(15,15,15,0.92);
+  --footer-bg: #0a0a0a;
+  --footer-text: #f5f5f5;
+  --footer-muted: #666666;
+  --footer-link: #666666;
+}
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg); color: var(--text);
+  font-size: 15px; line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--nav-bg); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px; height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 9px;
+  font-size: 16px; font-weight: 700; color: var(--text);
+  letter-spacing: -0.02em; text-decoration: none;
+}
+.nav-logo-icon {
+  width: 30px; height: 30px; background: var(--accent); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 14px; font-weight: 800;
+}
+.nav-links { display: flex; align-items: center; gap: 24px; }
+.nav-links a { font-size: 14px; color: var(--text-2); font-weight: 500; transition: color 0.15s; text-decoration: none; }
+.nav-links a:hover { color: var(--text); }
+.nav-cta { background: var(--text) !important; color: var(--bg) !important; padding: 7px 16px; border-radius: 6px; font-size: 13px !important; font-weight: 600 !important; }
+
+.article-wrap { max-width: 720px; margin: 0 auto; padding: 60px 24px 80px; }
+.article-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+.article-tag { background: var(--accent-light); color: var(--accent-text); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 4px; letter-spacing: 0.06em; text-transform: uppercase; }
+.article-date { font-size: 13px; color: var(--text-3); }
+.article-read { font-size: 13px; color: var(--text-3); }
+
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.15; color: var(--text); margin-bottom: 20px; }
+.article-intro { font-size: 17px; color: var(--text-2); line-height: 1.75; margin-bottom: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--border); }
+h2 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); margin: 40px 0 14px; }
+h3 { font-size: 1.05rem; font-weight: 600; color: var(--text); margin: 28px 0 10px; }
+p { color: var(--text-2); margin-bottom: 18px; line-height: 1.8; }
+ul, ol { color: var(--text-2); padding-left: 22px; margin-bottom: 18px; }
+ul li, ol li { margin-bottom: 8px; line-height: 1.7; }
+strong { color: var(--text); font-weight: 600; }
+
+.callout { background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 28px 0; }
+.callout p { color: var(--accent-text); margin: 0; font-size: 14px; }
+
+.step-block { background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin: 20px 0; }
+.step-block-num { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 6px; }
+.step-block h3 { margin: 0 0 8px; font-size: 15px; }
+.step-block p { margin: 0; font-size: 13px; }
+
+.cta-box { background: var(--accent); border-radius: 16px; padding: 32px; text-align: center; margin: 48px 0; }
+.cta-box h3 { color: white; font-size: 1.2rem; margin-bottom: 8px; }
+.cta-box p { color: rgba(255,255,255,0.8); margin-bottom: 20px; font-size: 14px; }
+.cta-btn { display: inline-block; background: white; color: var(--accent); font-size: 14px; font-weight: 700; padding: 12px 28px; border-radius: 8px; text-decoration: none; transition: opacity 0.15s; }
+.cta-btn:hover { opacity: 0.9; }
+
+hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+.author-box { display: flex; align-items: center; gap: 16px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-top: 48px; }
+.author-avatar { width: 48px; height: 48px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; font-weight: 800; flex-shrink: 0; }
+.author-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+.author-bio { font-size: 13px; color: var(--text-3); }
+
+/* RELATED ARTICLES */
+.related { margin-top: 48px; }
+.related-title { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); margin-bottom: 16px; }
+.related-card {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 18px;
+  background: var(--bg-2); border: 1px solid var(--border);
+  border-radius: 10px; text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  color: var(--text);
+}
+.related-card:hover { border-color: var(--accent); box-shadow: 0 2px 12px var(--accent-light); }
+.related-card-icon { font-size: 20px; flex-shrink: 0; }
+.related-card-text { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.related-card-meta { font-size: 12px; color: var(--text-3); }
+.related-card-arrow { margin-left: auto; color: var(--text-3); font-size: 16px; flex-shrink: 0; }
+
+.theme-float { position: fixed; bottom: 28px; right: 28px; z-index: 999; width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid var(--border); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 4px 20px rgba(0,0,0,0.18); transition: transform 0.2s, box-shadow 0.2s; background: var(--bg); }
+.theme-float:hover { transform: scale(1.12) rotate(-10deg); box-shadow: 0 8px 28px rgba(0,0,0,0.22); }
+
+.footer { background: var(--footer-bg); color: var(--footer-text); padding: 40px 24px; }
+.footer-inner { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-logo { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
+.footer-logo em { color: #818cf8; font-style: normal; }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { font-size: 13px; color: var(--footer-link); transition: color 0.15s; text-decoration: none; }
+.footer-links a:hover { color: var(--footer-text); }
+.footer-copy { font-size: 12px; color: var(--footer-muted); width: 100%; margin-top: 8px; }
+
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+}
+</style>
+<style>
+.article-wrap table{width:100%;border-collapse:collapse;margin:24px 0;font-size:14px}
+.article-wrap th,.article-wrap td{border:1px solid var(--border);padding:10px 12px;text-align:left;color:var(--text-2)}
+.article-wrap th{background:var(--bg-2);color:var(--text);font-weight:600}
+.table-scroll{overflow-x:auto}
+.article-wrap pre{background:var(--bg-2);border:1px solid var(--border);border-radius:10px;padding:16px 18px;overflow-x:auto;margin:20px 0;font-size:13px;line-height:1.6}
+.article-wrap pre code{background:none;padding:0}
+.bitbar{display:flex;margin:24px 0 6px;border-radius:8px;overflow:hidden;border:1px solid var(--border);font-size:13px;font-weight:600;text-align:center}
+.bitbar div{padding:14px 8px;color:var(--text)}
+.bitbar .b1{flex:41;background:var(--accent-light);color:var(--accent-text)}
+.bitbar .b2{flex:23;background:var(--bg-2)}
+.bitnote{font-size:12px;color:var(--text-3);margin-bottom:24px}
+.guide-list{margin:12px 0 0 20px}
+.guide-list li{margin:6px 0;font-size:14px}
+</style>
+<link rel="canonical" href="https://instatimestamp.com/keep-a-record-of-instagram-post-times.html">
+</head>
+<body>
+
+<nav class="nav">
+  <a href="/" class="nav-logo">
+    <div class="nav-logo-icon">IT</div>
+    InstaTimestamp
+  </a>
+  <div class="nav-links">
+    <a href="/#how-it-works">How it works</a>
+    <a href="/#features">Features</a>
+    <a href="/instagram-competitor-posting-time.html" class="nav-cta">Free analyzer</a>
+  </div>
+</nav>
+
+<div class="article-wrap">
+
+  <div class="article-meta">
+    <span class="article-tag">Guide</span>
+    <span class="article-date">Published December 2026</span>
+    <span class="article-read">· 5 min read</span>
+  </div>
+
+  <h1>How to Keep a Record of Instagram Post Publication Times</h1>
+
+
+  <p class="article-intro">Posts can be edited, deleted or hidden. Screens change. If a post time matters to you, for a giveaway, a brand deal, a complaint or a news story, write it down properly while you can. This guide shows what to record and gives you a ready-made spreadsheet to start with.</p>
+
+  <h2>Why bother?</h2>
+
+  <ul>
+    <li><strong>Posts disappear.</strong> The account owner can delete a post at any time.</li>
+    <li><strong>Memory is unreliable.</strong> "It was around evening" will not help in a dispute.</li>
+    <li><strong>Timezones cause confusion.</strong> A time with no timezone can be read in several ways.</li>
+  </ul>
+
+  <h2>What to record for every post</h2>
+
+  <div class="table-scroll"><table>
+    <tr><th>Field</th><th>Example</th><th>Why it helps</th></tr>
+    <tr><td>Date and time you checked</td><td>30 Nov 2026, 10:15 IST</td><td>Shows when you made the note</td></tr>
+    <tr><td>Account</td><td>@example</td><td>Says whose post it is</td></tr>
+    <tr><td>Full post link</td><td>instagram.com/p/CGGOHDXhhK-/</td><td>Lets others repeat the check</td></tr>
+    <tr><td>Shortcode</td><td>CGGOHDXhhK-</td><td>Survives if the link breaks</td></tr>
+    <tr><td>Decoded time in UTC</td><td>2020-10-08 21:12:34 UTC</td><td>The neutral reference time</td></tr>
+    <tr><td>Time in your timezone</td><td>9 Oct 2020, 02:42 IST</td><td>The time that makes sense to you</td></tr>
+    <tr><td>Tool or method used</td><td>InstaTimestamp checker</td><td>Says how you got the result</td></tr>
+    <tr><td>Screenshot file name</td><td>2026-11-30_example.png</td><td>Points to your visual copy</td></tr>
+    <tr><td>Notes</td><td>Post had 3 slides</td><td>Anything else that matters</td></tr>
+  </table></div>
+
+  <p>The example row uses the shortcode <code>CGGOHDXhhK-</code>, which decodes to 21:12:34 UTC on 8 October 2020. We use it throughout our guides because its stored time was published in a <a href="https://ws-dl.blogspot.com/2021/02/2021-02-20-creation-time-and-published.html" rel="noopener" target="_blank">2021 technical write-up</a>, so anyone can check it.</p>
+
+  <h2>A simple process</h2>
+
+  <div class="step-block">
+    <div class="step-block-num">Step 1</div>
+    <h3>Save the link first</h3>
+    <p>Copy the full post link and paste it into your sheet before you do anything else. If the post is removed later, you still have the link.</p>
+  </div>
+
+  <div class="step-block">
+    <div class="step-block-num">Step 2</div>
+    <h3>Decode and write down both times</h3>
+    <p>Use the <a href="/">timestamp checker</a>. Record the UTC time and your local time. Write the timezone next to each. For help with conversions, see <a href="/convert-instagram-timestamp-to-local-time.html">converting to local time</a>.</p>
+  </div>
+
+  <div class="step-block">
+    <div class="step-block-num">Step 3</div>
+    <h3>Take screenshots</h3>
+    <p>Capture the whole post, including the account name and the date label if one is shown. Name the file with the date and account so you can find it later.</p>
+  </div>
+
+  <div class="step-block">
+    <div class="step-block-num">Step 4</div>
+    <h3>Keep the record somewhere safe</h3>
+    <p>Store the sheet and screenshots in a folder with a backup. Do not edit old rows. If something changes, add a new row with a new "checked" date.</p>
+  </div>
+
+  <h2>Download the template</h2>
+
+  <p>We made a free spreadsheet template with these columns and one example row. Open it in Excel, Google Sheets or any spreadsheet app and delete the example row before you use it.</p>
+
+  <p><a href="/instagram-post-record-template.csv" download>Download instagram-post-record-template.csv</a></p>
+
+  <h2>Archives and extra copies</h2>
+
+  <p>Some public archiving services let you save a copy of a web page. They may not capture Instagram pages fully, so treat them as an extra, not as your only copy. Your own screenshots and notes matter most.</p>
+
+  <h2>What a record can and cannot do</h2>
+
+  <div class="callout">
+    <p>A record shows what you found, when and how. It does not prove who posted something or that the content is true. For a legal or formal dispute, talk to a qualified professional. We cannot give legal advice.</p>
+  </div>
+
+  <p>Screenshots on their own are weak evidence, because they are easy to fake. A link, a decoded time that anyone can repeat, and several saved copies of the page are much stronger together. Documentation services make the same point about screenshots of deleted posts.</p>
+
+  <p>You can strengthen your notes by saving other evidence next to them, such as comments with dates, the account's profile and any messages about the post. To understand what the decoded time means, read <a href="/instagram-post-time-vs-photo-creation-time.html">post time vs. photo creation time</a>.</p>
+
+  <h2>A giveaway example</h2>
+
+  <p>Imagine a giveaway says entries must be posted before 18:00 IST on 15 December. You decode each entry's link and find one at 12:25 UTC and another at 12:40 UTC. In IST (UTC+5:30), those are 17:55 and 18:10. One is on time, and the other is 10 minutes late. Without the timezone written next to each time, the two could look the same, and the dispute would be hard to settle.</p>
+
+  <p>There is one more trap. Researchers who compared the time inside the link with the published time found that a video uploaded on a very slow connection was published about 11 minutes after its ID time. Our guide to <a href="/instagram-post-time-vs-photo-creation-time.html">post time vs. photo creation time</a> explains this. For a contest, decide in advance which time you will judge by, and write the rule down.</p>
+
+  <h2>Mistakes to avoid</h2>
+
+  <ul>
+    <li>Writing a time with no timezone.</li>
+    <li>Saving a screenshot but not the link.</li>
+    <li>Editing old notes instead of adding a new dated row.</li>
+    <li>Waiting until a post is deleted to start recording.</li>
+  </ul>
+
+  <h2>Common questions</h2>
+
+  <h3>How long should I keep my records?</h3>
+  <p>Keep them at least until the matter is settled. For business records, check the rules that apply where you live or work. When in doubt, keep them longer.</p>
+
+  <h3>Is a screenshot or a screen recording better?</h3>
+  <p>Both help. A screenshot is easier to name and store. A short recording can show how you reached the post. Use both for anything important.</p>
+
+  <h3>Can I use an InstaTimestamp result as proof?</h3>
+  <p>It shows what a calculation found from a link. It is not official proof. Combine it with your screenshots, the link and any other evidence you have.</p>
+
+  <h3>Where should I store the sheet and screenshots?</h3>
+  <p>Use a folder you trust and keep a backup copy somewhere else. Do not edit old rows. Add a new row if something changes.</p>
+
+  <h2>Sources and further reading</h2>
+
+  <p>This guide builds on the work below. The explanations are written in our own words, and the worked examples were checked against the sources.</p>
+
+  <ul><li><a href="https://vouchshot.com/blog/how-to-document-deleted-instagram-post" rel="noopener" target="_blank">How to document a deleted Instagram post (VouchShot)</a>. Explains why plain screenshots are weak evidence.</li><li><a href="https://ws-dl.blogspot.com/2021/02/2021-02-20-creation-time-and-published.html" rel="noopener" target="_blank">Creation Time and Published Time Are Not the Same: Estimating the Instagram Epoch (2021)</a>. A research write-up from Old Dominion University that compares the time inside shortcodes with the published time.</li><li><a href="https://firstdraftnews.org/en/education/course/verification-curriculum/4/4-finding-times" rel="noopener" target="_blank">Finding times (First Draft verification course)</a>. A journalism lesson on finding upload times on major social networks.</li></ul>
+
+
+  <div class="cta-box">
+    <h3>Try it right now — it's free</h3>
+    <p>Paste any Instagram post or reel URL and get the exact timestamp in seconds.</p>
+    <a href="/" class="cta-btn">Check a post →</a>
+  </div>
+
+  <hr>
+
+  <div class="author-box">
+    <div class="author-avatar">IT</div>
+    <div>
+      <div class="author-name">InstaTimestamp</div>
+      <div class="author-bio">Independent tools and guides for understanding Instagram timestamps and image sizing.</div>
+    </div>
+  </div>
+
+  <div class="related">
+    <div class="related-title">Keep reading</div>
+    <a href="/convert-instagram-timestamp-to-local-time.html" class="related-card">
+      <span class="related-card-icon">🌍</span>
+      <div>
+        <div class="related-card-text">How to Convert an Instagram Timestamp to Your Local Time</div>
+        <div class="related-card-meta">Write times with the right timezone</div>
+      </div>
+      <span class="related-card-arrow">→</span>
+    </a>
+    <a href="/find-original-date-of-old-instagram-post.html" class="related-card">
+      <span class="related-card-icon">📜</span>
+      <div>
+        <div class="related-card-text">How to Find the Original Date of an Old Instagram Post</div>
+        <div class="related-card-meta">Dates for old and deleted posts</div>
+      </div>
+      <span class="related-card-arrow">→</span>
+    </a>
+    <ul class="guide-list"><li><a href="/blog.html">How to Find the Exact Time an Instagram Post Was Made</a></li><li><a href="/how-instagram-shortcodes-work.html">How Instagram Post Shortcodes Work</a></li><li><a href="/instagram-post-time-vs-photo-creation-time.html">Instagram Post Time vs. Photo Creation Time</a></li><li><a href="/check-when-a-competitor-posts-on-instagram.html">How to Check When a Competitor Publishes on Instagram</a></li><li><a href="/instagram-reels-vs-feed-post-timestamps.html">Instagram Reels and Feed Post Timestamp Differences</a></li></ul>
+  </div>
+
+</div>
+
+<button class="theme-float" id="themeFloat" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo"><em>Insta</em>Timestamp</div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/#features">Features</a>
+      <a href="/instagram-competitor-posting-time.html">Competitor analyzer</a>
+      <a href="/privacy.html">Privacy policy</a>
+    </div>
+    <div class="footer-copy">© 2026 InstaTimestamp. All rights reserved. Not affiliated with Instagram or Meta.</div>
+  </div>
+<nav aria-label="Site information" style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:20px auto 0;padding:12px 20px;max-width:1100px;border-top:1px solid rgba(127,127,127,.28);font-size:13px"><a href="/about.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">About</a><a href="/contact.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Contact</a><a href="/terms.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Terms</a><a href="/privacy.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Privacy</a></nav>
+</footer>
+
+<script>
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  const next = isDark ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  document.getElementById('themeFloat').textContent = next === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem('theme', next);
+}
+(function() {
+  const saved = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  const btn = document.getElementById('themeFloat');
+  if (btn) btn.textContent = saved === 'dark' ? '☀️' : '🌙';
+})();
+</script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "314567a59db8422e8a6dcffc4d509dec"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
