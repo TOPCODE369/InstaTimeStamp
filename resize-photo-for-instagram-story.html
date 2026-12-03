@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5196914733161173" crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
@@ -35,6 +36,12 @@ details{border-bottom:1px solid var(--border);padding:15px 0}summary{font-weight
 .related{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.related-card{border:1px solid var(--border);border-radius:12px;padding:15px;background:var(--bg2)}.related-card strong,.related-card span{display:block}.related-card span{font-size:12px;color:var(--text2);margin-top:4px}
 .footer{margin-top:40px;background:var(--footer);color:#fff;padding:34px 24px}.footerin{max-width:900px;margin:auto;display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}.footer a{color:#a3a3a3;font-size:12px}
 @media(max-width:700px){.navlinks{display:none}.cta-inner{grid-template-columns:1fr}.cta{text-align:center}.spec{grid-template-columns:1fr}.related{grid-template-columns:1fr}}
+
+.fig{margin:22px auto;max-width:320px}.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:12px;color:var(--text2);margin-top:8px;text-align:center}
+.cmp{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}.cmp th,.cmp td{border:1px solid var(--border);padding:10px 12px;text-align:left;color:var(--text2)}.cmp th{background:var(--bg2);color:var(--text)}
+.table-scroll{overflow-x:auto}.small{font-size:13px;color:var(--text2);margin-top:14px}.small a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.prose p{color:var(--text2);margin-bottom:14px}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebPage", "name": "Resize a photo for Instagram Story", "url": "https://instatimestamp.com/resize-photo-for-instagram-story.html", "description": "Resize any photo to Instagram Story size 1080×1920 (9:16). Crop, fit or blur the background and download free. No login, watermark or upload."}
@@ -51,7 +58,35 @@ details{border-bottom:1px solid var(--border);padding:15px 0}summary{font-weight
 <div class="spec"><div><b>1080 × 1920</b><span>Output dimensions</span></div><div><b>9:16</b><span>Aspect ratio</span></div><div><b>Browser only</b><span>No account or upload</span></div></div>
 <ul class="checks"><li>Crop to fill the full vertical Story frame.</li><li>Use Fit when you need to keep the entire original photo visible.</li><li>Use Blur fill for a full-screen look without cutting off the subject.</li><li>Keep important text and faces away from the extreme top and bottom where Instagram interface elements may appear.</li></ul>
 </section>
-<section class="wrap"><h2 class="section-title">Common questions</h2><details><summary>What size is an Instagram Story photo?</summary><p>A full-screen Instagram Story uses a vertical 9:16 canvas. 1080 × 1920 pixels is the standard working size used by our resizer.</p></details><details><summary>Will my photo be uploaded?</summary><p>No. The InstaTimestamp resizer processes the selected image locally in your browser.</p></details><details><summary>Can I resize a landscape photo for Stories?</summary><p>Yes. Choose Crop to fill, Fit to keep the whole image, or Blur fill for a vertical background.</p></details></section>
+<section class="wrap prose">
+<h2 class="section-title">Where to put text and faces on a Story</h2>
+<p>A Story fills the whole 1080 × 1920 screen, but Instagram draws its own controls on top of your picture: the progress bar and your name at the top, and the reply box and buttons at the bottom. Anything important placed under them can be hidden.</p>
+<figure class="fig"><svg viewBox="0 0 270 480" role="img" aria-labelledby="sz-t"><title id="sz-t">Instagram Story frame showing the top and bottom areas to keep clear of text</title>
+<rect x="1" y="1" width="268" height="478" rx="14" fill="var(--bg2)"/>
+<rect x="1" y="1" width="268" height="62" rx="14" fill="var(--accent2)"/><rect x="1" y="40" width="268" height="23" fill="var(--accent2)"/>
+<rect x="1" y="395" width="268" height="84" rx="14" fill="var(--accent2)"/><rect x="1" y="395" width="268" height="30" fill="var(--accent2)"/>
+<rect x="30" y="63" width="210" height="332" rx="8" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="1" y="1" width="268" height="478" rx="14" fill="none" stroke="var(--border)" stroke-width="2"/>
+<g font-family="Inter,system-ui,sans-serif" text-anchor="middle" fill="var(--text2)" font-size="11">
+<text x="135" y="28" font-weight="700" fill="var(--accent)">Name and progress bar</text><text x="135" y="46">about 250 px</text>
+<text x="135" y="225" font-weight="700" fill="var(--text)" font-size="13">Keep text and faces here</text><text x="135" y="245">1080 × 1420 px or less</text>
+<text x="135" y="420" font-weight="700" fill="var(--accent)">Reply box and buttons</text><text x="135" y="438">250 to 340 px</text></g></svg>
+<figcaption>A 1080 × 1920 Story with the areas Instagram's own controls usually cover.</figcaption></figure>
+<p>Most guides use about 250 px at the top and 250 to 340 px at the bottom as a working margin. We could not find an official figure from Instagram for ordinary Stories. Meta does publish margins for Stories ads: about 14% at the top, 35% at the bottom and 6% on each side. On a 1080 × 1920 frame that is roughly 269 px, 672 px and 65 px. If a Story might be reused as an ad, follow the larger ad margins.</p>
+<p>Stickers such as polls and quizzes often sit low on the screen, so leave extra room at the bottom if you plan to add one.</p>
+</section>
+<section class="wrap prose">
+<h2 class="section-title">What Crop, Fit and Blur fill do to common photos</h2>
+<p>The same photo can look very different depending on the mode. These figures show what happens when you place a photo on a 1080 × 1920 Story canvas.</p>
+<div class="table-scroll"><table class="cmp"><tr><th>Photo shape</th><th>Crop to fill keeps</th><th>Fit leaves</th></tr><tr><td>Landscape 4:3 (e.g. 4000 × 3000)</td><td>42% of the width</td><td>810 px tall, 1110 px empty (58%)</td></tr><tr><td>Landscape 3:2 (e.g. 6000 × 4000)</td><td>38% of the width</td><td>720 px tall, 1200 px empty (62%)</td></tr><tr><td>Square 1:1 (e.g. 3000 × 3000)</td><td>56% of the width</td><td>1080 px tall, 840 px empty (44%)</td></tr><tr><td>Portrait 4:5 (e.g. 1080 × 1350)</td><td>70% of the width</td><td>1350 px tall, 570 px empty (30%)</td></tr><tr><td>Portrait 3:4 (e.g. 3000 × 4000)</td><td>75% of the width</td><td>1440 px tall, 480 px empty (25%)</td></tr></table></div>
+<p>A landscape photo keeps only about 40% of its width under Crop to fill, so a group photo can lose people at the edges. When everyone must stay in the picture, use Fit, or Blur fill if you do not want plain bars. A 3:4 portrait loses only a quarter of its width and usually works well with Crop to fill. Blur fill places the picture exactly as Fit does and fills the empty space with a blurred copy.</p>
+</section>
+<section class="wrap prose">
+<h2 class="section-title">Before you post a Story</h2>
+<ul class="checks"><li>Start with a photo at least 1080 px wide. Enlarging a smaller picture makes it look soft.</li><li>Check faces and text against the diagram above before you download.</li><li>Pick Fit or Blur fill whenever cropping would cut off a person or a word.</li><li>Look at the finished image on your phone before you upload it.</li></ul>
+<p class="small">Safe-zone figures: Meta's published ad margins, as shown in <a href="https://ads.brevo.com/tools/safe-zone-checker" rel="noopener" target="_blank">Brevo's safe zone checker</a>, and the 250 px rule of thumb in <a href="https://www.shopify.com/blog/instagram-story-size" rel="noopener" target="_blank">Shopify's Instagram Story size guide</a>. Instagram can change its layout at any time.</p>
+</section>
+<section class="wrap"><h2 class="section-title">Common questions</h2><details><summary>How much space should I leave at the top and bottom of a Story?</summary><p>A common rule is about 250 px at the top and 250 to 340 px at the bottom of a 1080 × 1920 Story. Meta's ad guidance is larger, so leave more room if the Story may be used as an ad.</p></details><details><summary>What size is an Instagram Story photo?</summary><p>A full-screen Instagram Story uses a vertical 9:16 canvas. 1080 × 1920 pixels is the standard working size used by our resizer.</p></details><details><summary>Will my photo be uploaded?</summary><p>No. The InstaTimestamp resizer processes the selected image locally in your browser.</p></details><details><summary>Can I resize a landscape photo for Stories?</summary><p>Yes. Choose Crop to fill, Fit to keep the whole image, or Blur fill for a vertical background.</p></details></section>
 <section class="wrap"><h2 class="section-title">Related Instagram tools</h2><div class="related"><a class="related-card" href="/instagram-reel-cover-resizer.html"><strong>Instagram Reel Cover Resizer</strong><span>Prepare a 9:16 cover image for Reels.</span></a><a class="related-card" href="/instagram-post-resizer.html"><strong>Instagram Post Resizer</strong><span>Resize for portrait, square and landscape feed posts.</span></a><a class="related-card" href="/instagram-story-size-guide.html"><strong>Story Size Guide</strong><span>Read the dimensions and cropping guide.</span></a><a class="related-card" href="/instagram-resizer.html"><strong>All-in-one Image Resizer</strong><span>Switch between every Instagram image preset.</span></a></div></section>
 </main>
 <footer class="footer"><div class="footerin"><strong>InstaTimestamp</strong><div><a href="/">Home</a> · <a href="/privacy.html">Privacy</a></div><span style="font-size:12px;color:#737373">Independent service. Not affiliated with Instagram or Meta.</span></div><nav aria-label="Site information" style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:20px auto 0;padding:12px 20px;max-width:1100px;border-top:1px solid rgba(127,127,127,.28);font-size:13px"><a href="/about.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">About</a><a href="/contact.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Contact</a><a href="/terms.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Terms</a><a href="/privacy.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Privacy</a></nav>
